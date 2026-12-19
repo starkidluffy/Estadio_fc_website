@@ -279,7 +279,30 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </form></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>ESTADIO FC</strong><br>To strive to be the best.</div><div>Chokaa • Training at MOP</div><div>© <span id="year"></span> ESTADIO FC. All rights reserved.</div></div></footer>
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "estadio-fc.firebaseapp.com",
+    projectId: "estadio-fc",
+    storageBucket: "estadio-fc.firebasestorage.app",
+    messagingSenderId: "89043125423",
+    appId: "1:89043125423:web:bd65d15a16128c8fb2c05a",
+    measurementId: "G-N0CEFQYTQ9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.estadioFirebase = { app, auth, db };
+
+  console.log("ESTADIO FC Firebase connected.");
+</script>
+  <script>
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
