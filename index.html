@@ -299,7 +299,13 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
     signOut,
     onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import {
+  getFirestore,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCvFVlhcAv6c6HP2Lrq619GLmgu8I5ijr0",
@@ -357,7 +363,18 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
     }
   });
 
-  window.estadioFirebase = { auth, db };
+
+  window.estadioFirebase = {
+  auth,
+  db,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  onAuthStateChanged
+};
+
+window.dispatchEvent(new Event("estadio-firebase-ready"));
   console.log("ESTADIO FC Firebase connected.");
 </script>
   <script>
