@@ -386,33 +386,144 @@ function filterPlayers(){const q=search.value.toLowerCase().trim(),f=filter.valu
 search.addEventListener('input',filterPlayers);filter.addEventListener('change',filterPlayers);
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Player profile stats (saved locally until a shared database is connected).
-const playerCards=[...document.querySelectorAll('.player')];
-const statsKey='estadio_player_stats_v1';
-let playerStats=JSON.parse(localStorage.getItem(statsKey)||'{}');
-playerCards.forEach(card=>{
-  const playerName=card.dataset.name;
-  const stats=playerStats[playerName]||{apps:0,goals:0,assists:0};
-  const profile=document.createElement('div');
-  profile.className='player-profile';
-  profile.innerHTML=`<div class="stat-row">
-    <label>Apps <input type="number" min="0" value="${stats.apps}" data-stat="apps"></label>
-    <label>Goals <input type="number" min="0" value="${stats.goals}" data-stat="goals"></label>
-    <label>Assists <input type="number" min="0" value="${stats.assists}" data-stat="assists"></label>
-  </div><button class="mini-btn" type="button">Save player stats</button>`;
-  card.appendChild(profile);
-  card.addEventListener('click',e=>{
-    if(e.target.closest('input,button')) return;
-    card.classList.toggle('expanded');
+
+// ESTADIO FC shared player statistics (Firebase Firestore).
+const playerCards = [...document.querySelectorAll('.player')];
+let playerStats = {};
+let isEstadioAdmin = false;
+
+function startFirebasePlayerStats() {
+  const fb = window.estadioFirebase;
+  if (!fb) return;
+
+  const { auth, db, collection, doc, onSnapshot, setDoc, onAuthStateChanged } = fb;
+
+  function playerDocumentId(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, '-');
+  }
+
+  // Create player statistics profiles.
+  playerCards.forEach(card => {
+    const playerName = card.dataset.name;
+    const profile = document.createElement('div');
+    profile.className = 'player-profile';
+
+    profile.innerHTML = `
+      <div class="stat-row">
+        <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
+        <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
+        <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
+      </div>
+      <button class="mini-btn" type="button" hidden>Save player stats</button>
+    `;
+
+    card.appendChild(profile);
+
+    card.addEventListener('click', e => {
+      if (e.target.closest('input,button')) return;
+      card.classList.toggle('expanded');
+    });
+
+    const inputs = profile.querySelectorAll('input');
+    const saveButton = profile.querySelector('button');
+
+    function updateProfile() {
+      const stats = playerStats[playerName] || {
+        apps: 0, goals: 0, assists: 0
+      };
+
+      inputs.forEach(input => {
+        input.value = stats[input.dataset.stat] ?? 0;
+        input.disabled = !isEstadioAdmin;
+      });
+
+      saveButton.hidden = !isEstadioAdmin;
+    }
+
+    saveButton.addEventListener('click', async () => {
+      const values = {};
+
+      inputs.forEach(input => {
+        values[input.dataset.stat] = Math.max(0, Math.floor(Number(input.value) || 0));
+      });
+
+      saveButton.disabled = true;
+      saveButton.textContent = 'Saving...';
+
+      try {
+        await setDoc(doc(db, 'playerStats', playerDocumentId(playerName)), {
+          playerName,
+          ...values
+        });
+
+        saveButton.textContent = 'Saved!';
+      } catch (error) {
+        saveButton.textContent = 'Save failed';
+        console.error('Player stats error:', error);
+      }
+
+      saveButton.disabled = false;
+
+      setTimeout(() => {
+        saveButton.textContent = 'Save player stats';
+      }, 1500);
+    });
+
+    updateProfile();
   });
-  profile.querySelector('button').addEventListener('click',()=>{
-    const values={};
-    profile.querySelectorAll('input').forEach(input=>values[input.dataset.stat]=Math.max(0,Number(input.value)||0));
-    playerStats[playerName]=values;
-    localStorage.setItem(statsKey,JSON.stringify(playerStats));
-    profile.querySelector('button').textContent='Saved';
-    setTimeout(()=>profile.querySelector('button').textContent='Save player stats',1200);
+
+  // Detect whether the signed-in account is the authorised admin.
+  onAuthStateChanged(auth, user => {
+    isEstadioAdmin =
+      !!user &&
+      user.email === 'kidluffy723@gmail.com' &&
+      user.emailVerified === true;
+
+    playerCards.forEach(card => {
+      const inputs = card.querySelectorAll('.player-profile input');
+      const saveButton = card.querySelector('.player-profile button');
+
+      inputs.forEach(input => {
+        input.disabled = !isEstadioAdmin;
+      });
+
+      saveButton.hidden = !isEstadioAdmin;
+    });
   });
+
+  // Load shared statistics for every visitor.
+  onSnapshot(collection(db, 'playerStats'), snapshot => {
+    playerStats = {};
+
+    snapshot.forEach(document => {
+      const data = document.data();
+      if (data.playerName) {
+        playerStats[data.playerName] = data;
+      }
+    });
+
+    playerCards.forEach(card => {
+      const name = card.dataset.name;
+      const stats = playerStats[name] || {
+        apps: 0, goals: 0, assists: 0
+      };
+
+      card.querySelectorAll('.player-profile input').forEach(input => {
+        input.value = stats[input.dataset.stat] ?? 0;
+      });
+    });
+  }, error => {
+    console.error('Could not load player statistics:', error);
+  });
+}
+
+// Wait for Firebase to initialise.
+if (window.estadioFirebase) {
+  startFirebasePlayerStats();
+} else {
+  window.addEventListener('estadio-firebase-ready', startFirebasePlayerStats, { once: true });
+}
+
 });
 
 
