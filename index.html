@@ -317,7 +317,45 @@ playerCards.forEach(card=>{
   });
 });
 
-document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const msg=`ESTADIO FC — PLAYER INTEREST\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nPosition: ${d.get('position')}\nExperience: ${d.get('experience')}\nAbout: ${d.get('message')||'Not provided'}`;const toast=document.getElementById('formToast');toast.textContent='Application details prepared. This demo does not send them yet. Copy the details below to share with club leadership: '+msg;toast.classList.add('show')});
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbxyeT9memUfzfkyrZf7Lw4Y-ZoVGQSlfvnXcyb1CBgvm5YeOgWR2osAdMjAiZhpoBtP_Q/exec";
+
+document.getElementById('joinForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const button = form.querySelector('button[type="submit"]');
+  const toast = document.getElementById('formToast');
+
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+  toast.textContent = '';
+
+  try {
+    const response = await fetch(scriptURL, {
+      method: 'POST',
+      body: new FormData(form)
+    });
+
+    const result = await response.text();
+
+    if (!result.includes('Application received successfully')) {
+      throw new Error(result);
+    }
+
+    toast.textContent = 'Application submitted successfully! ESTADIO FC will contact you.';
+    toast.classList.add('show');
+    form.reset();
+
+  } catch (error) {
+    toast.textContent = 'Submission could not be confirmed. Please try again or contact ESTADIO FC.';
+    toast.classList.add('show');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Submit Application';
+  }
+});
+
 
 // Lineup builder and fixture manager.
 const roster=playerCards.map(card=>({name:card.querySelector('h3').textContent.trim(),role:card.querySelector('p').textContent.trim(),shirt:card.querySelector('.shirt').textContent.trim()}));
