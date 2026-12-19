@@ -289,13 +289,20 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </form></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>ESTADIO FC</strong><br>To strive to be the best.</div><div>Chokaa • Training at MOP</div><div>© <span id="year"></span> ESTADIO FC. All rights reserved.</div></div></footer>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
+    apiKey: "AIzaSyCvFVlhcAv6c6HP2Lrq619GLmgu8I5ijr0",
     authDomain: "estadio-fc.firebaseapp.com",
     projectId: "estadio-fc",
     storageBucket: "estadio-fc.firebasestorage.app",
@@ -308,8 +315,49 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  window.estadioFirebase = { app, auth, db };
+  const adminEmail = "kidluffy723@gmail.com";
+  const loginButton = document.getElementById("adminLogin");
+  const logoutButton = document.getElementById("adminLogout");
+  const status = document.getElementById("adminStatus");
 
+  loginButton.addEventListener("click", async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      status.textContent = "Login failed: " + error.message;
+    }
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      status.textContent = "Sign-out failed: " + error.message;
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    const isAdmin =
+      user &&
+      user.email === adminEmail &&
+      user.emailVerified === true;
+
+    if (isAdmin) {
+      status.textContent = "Admin access granted: " + user.email;
+      loginButton.hidden = true;
+      logoutButton.hidden = false;
+    } else {
+      loginButton.hidden = false;
+      logoutButton.hidden = true;
+
+      status.textContent = user
+        ? "Signed in as " + user.email + ". This account is not authorised."
+        : "Sign in with your admin Google account to manage player statistics.";
+    }
+  });
+
+  window.estadioFirebase = { auth, db };
   console.log("ESTADIO FC Firebase connected.");
 </script>
   <script>
