@@ -413,12 +413,34 @@ function startFirebasePlayerStats() {
     profile.className = 'player-profile';
 
     profile.innerHTML = `
-      <div class="stat-row">
-        <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
-        <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
-        <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
-      </div>
-      <button class="mini-btn" type="button" hidden>Save player stats</button>
+  <div class="stat-row">
+  <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
+  <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
+  <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
+</div>
+
+<div class="rating-section">
+  <h4>Performance Ratings</h4>
+  <p>Average rating: <strong data-rating-average>—</strong>/10</p>
+  <p>Latest match: <strong data-rating-latest>—</strong>/10</p>
+
+  <div class="rating-admin" hidden>
+    <label>
+      Match rating (0–10)
+      <input type="number" min="0" max="10" step="0.1"
+             data-match-rating placeholder="e.g. 8.5">
+    </label>
+    <button type="button" class="mini-btn" data-save-rating>
+      Save match rating
+    </button>
+  </div>
+
+  <div data-rating-history>
+    <p>No match ratings yet.</p>
+  </div>
+</div>
+
+<button class="mini-btn" type="button" hidden>Save player stats</button>
     `;
 
     card.appendChild(profile);
