@@ -495,7 +495,9 @@ const { auth, db, collection, doc, onSnapshot, setDoc, addDoc, onAuthStateChange
     </div>
   </div>
 
-  <button class="mini-btn" type="button" hidden>Save player stats</button>
+<button class="mini-btn" type="button" data-save-stats hidden>
+  Save player stats
+</button>
 `;
     card.appendChild(profile);
 
@@ -514,7 +516,7 @@ profile.querySelector('[data-close-profile]').addEventListener('click', () => {
 });
 
    const inputs = profile.querySelectorAll('input[data-stat]');
-   const saveButton = profile.querySelector('button:not([data-save-rating])');
+  const saveButton = profile.querySelector('[data-save-stats]');
 
     function updateProfile() {
       const stats = playerStats[playerName] || {
@@ -614,10 +616,7 @@ onAuthStateChanged(auth, user => {
     const profile = card.querySelector('.player-profile');
 
     const inputs = profile.querySelectorAll('input[data-stat]');
-    const saveButton = profile.querySelector(
-      'button:not([data-save-rating])'
-    );
-
+   const saveButton = profile.querySelector('[data-save-stats]');
     inputs.forEach(input => {
       input.disabled = !isEstadioAdmin;
     });
