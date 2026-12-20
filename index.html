@@ -81,8 +81,34 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 .fixture-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#101010}
 .fixture-item small{display:block;color:var(--muted)}
 .fixture-item button,.mini-btn{background:transparent;color:var(--gold);border:1px solid #665126;padding:6px 9px;cursor:pointer;font-size:11px}
-.player-profile{display:none;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.player.expanded .player-profile{display:block}
+.player-profile {
+  display: none;
+}
+
+.player.expanded .player-profile {
+  display: block;
+  position: fixed;
+  z-index: 1001;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #151515;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.8);
+}
+
+body:has(.player.expanded)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 1000;
+}
 .player-profile .stat-row{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 .player-profile input{width:55px;background:#101010;border:1px solid #554522;color:white;padding:5px}
 .player-profile button{margin-top:8px}
@@ -434,43 +460,58 @@ const { auth, db, collection, doc, onSnapshot, setDoc, addDoc, onAuthStateChange
     const profile = document.createElement('div');
     profile.className = 'player-profile';
 
-    profile.innerHTML = `
-  <div class="stat-row">
-  <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
-  <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
-  <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
-</div>
-
-<div class="rating-section">
-  <h4>Performance Ratings</h4>
-  <p>Average rating: <strong data-rating-average>—</strong>/10</p>
-  <p>Latest match: <strong data-rating-latest>—</strong>/10</p>
-
-  <div class="rating-admin" hidden>
-    <label>
-      Match rating (0–10)
-      <input type="number" min="0" max="10" step="0.1"
-             data-match-rating placeholder="e.g. 8.5">
-    </label>
-    <button type="button" class="mini-btn" data-save-rating>
-      Save match rating
+   profile.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h3>PLAYER PROFILE</h3>
+    <button type="button" class="mini-btn" data-close-profile>
+      ✕ Close
     </button>
   </div>
 
-  <div data-rating-history>
-    <p>No match ratings yet.</p>
+  <div class="stat-row">
+    <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
+    <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
+    <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
   </div>
-</div>
 
-<button class="mini-btn" type="button" hidden>Save player stats</button>
-    `;
+  <div class="rating-section">
+    <h4>Performance Ratings</h4>
+    <p>Average rating: <strong data-rating-average>—</strong>/10</p>
+    <p>Latest match: <strong data-rating-latest>—</strong>/10</p>
 
+    <div class="rating-admin" hidden>
+      <label>
+        Match rating (0–10)
+        <input type="number" min="0" max="10" step="0.1"
+               data-match-rating placeholder="e.g. 8.5">
+      </label>
+      <button type="button" class="mini-btn" data-save-rating>
+        Save match rating
+      </button>
+    </div>
+
+    <div data-rating-history>
+      <p>No match ratings yet.</p>
+    </div>
+  </div>
+
+  <button class="mini-btn" type="button" hidden>Save player stats</button>
+`;
     card.appendChild(profile);
 
-    card.addEventListener('click', e => {
-      if (e.target.closest('input,button')) return;
-      card.classList.toggle('expanded');
-    });
+card.addEventListener('click', e => {
+  if (e.target.closest('input,button')) return;
+
+  document.querySelectorAll('.player.expanded').forEach(openCard => {
+    openCard.classList.remove('expanded');
+  });
+
+  card.classList.add('expanded');
+});
+
+profile.querySelector('[data-close-profile]').addEventListener('click', () => {
+  card.classList.remove('expanded');
+});
 
    const inputs = profile.querySelectorAll('input[data-stat]');
    const saveButton = profile.querySelector('button:not([data-save-rating])');
