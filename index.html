@@ -342,6 +342,7 @@ import {
   onSnapshot,
   setDoc,
   addDoc
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -409,6 +410,7 @@ import {
   onSnapshot,
   setDoc,
   addDoc,
+  deleteDoc,
   onAuthStateChanged
 };
 
@@ -791,32 +793,161 @@ document.getElementById('saveLineup').addEventListener('click',()=>{
   localStorage.setItem(lineupKey,JSON.stringify(data));
   const toast=document.getElementById('lineupToast');toast.textContent='Lineup saved on this device.';toast.classList.add('show');
 });
-let managedFixtures=JSON.parse(localStorage.getItem(fixturesKey)||'[]');
-function renderFixtures(){
-  const list=document.getElementById('managedFixtures'),up=document.getElementById('publicUpcoming'),res=document.getElementById('publicResults');
-  list.innerHTML='';up.innerHTML='';res.innerHTML='';
-  const sorted=[...managedFixtures].sort((a,b)=>a.date.localeCompare(b.date));
-  sorted.forEach((f,index)=>{
-    const line=document.createElement('div');line.className='fixture-item';
-    const info=document.createElement('div');info.innerHTML=`<strong>${f.opponent}</strong><small>${f.date}${f.venue?' • '+f.venue:''} • ${f.status==='result'?'Result: '+(f.score||'Score not entered'):'Upcoming'}</small>`;
-    const del=document.createElement('button');del.type='button';del.textContent='Remove';del.addEventListener('click',()=>{managedFixtures.splice(managedFixtures.indexOf(f),1);localStorage.setItem(fixturesKey,JSON.stringify(managedFixtures));renderFixtures()});
-    line.append(info,del);list.appendChild(line);
-    const publicLine=document.createElement('div');publicLine.className='fixture-item';
-    const publicInfo=document.createElement('div');publicInfo.innerHTML=`<strong>${f.opponent}</strong><small>${f.date}${f.venue?' • '+f.venue:''}</small>`;
-    const score=document.createElement('strong');score.textContent=f.status==='result'?(f.score||'Result'):'Upcoming';
-    publicLine.append(publicInfo,score);
-    (f.status==='result'?res:up).appendChild(publicLine);
-  });
-  if(!up.children.length)up.innerHTML='<div class="empty">No upcoming fixtures have been published yet.</div>';
-  if(!res.children.length)res.innerHTML='<div class="empty">Match results will appear here after games are played.</div>';
+
+let managedFixtures = [];
+
+const fixtureForm = document.getElementById('fixtureForm');
+const managedList = document.getElementById('managedFixtures');
+const fixtureToast = document.getElementById('fixtureToast');
+
+function showFixtureToast(message) {
+  fixtureToast.textContent = message;
+  fixtureToast.classList.add('show');
 }
-document.getElementById('fixtureForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  managedFixtures.push({opponent:document.getElementById('opponent').value.trim(),date:document.getElementById('matchDate').value,venue:document.getElementById('venue').value.trim(),status:document.getElementById('matchType').value,score:document.getElementById('score').value.trim()});
-  localStorage.setItem(fixturesKey,JSON.stringify(managedFixtures));e.target.reset();renderFixtures();
-  const toast=document.getElementById('fixtureToast');toast.textContent='Fixture saved on this device.';toast.classList.add('show');
-});
-renderFixtures();
+
+function renderFixtures() {
+  const up = document.getElementById('publicUpcoming');
+  const res = document.getElementById('publicResults');
+
+  managedList.innerHTML = '';
+  up.innerHTML = '';
+  res.innerHTML = '';
+
+  const sorted = [...managedFixtures].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  sorted.forEach(f => {
+    const line = document.createElement('div');
+    line.className = 'fixture-item';
+
+    const info = document.createElement('div');
+    info.innerHTML = `<strong></strong><small></small>`;
+    info.querySelector('strong').textContent = f.opponent;
+    info.querySelector('small').textContent =
+      `${f.date}${f.venue ? ' • ' + f.venue : ''} • ${
+        f.status === 'result'
+          ? 'Result: ' + (f.score || 'Score not entered')
+          : 'Upcoming'
+      }`;
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = 'Remove';
+
+    del.addEventListener('click', async () => {
+      if (!window.isEstadioAdmin) return;
+
+      try {
+        const { db, doc, deleteDoc } = window.estadioFirebase;
+        await deleteDoc(doc(db, 'matchFixtures', f.id));
+        showFixtureToast('Fixture removed successfully.');
+      } catch (error) {
+        console.error(error);
+        showFixtureToast('Could not remove fixture. Please try again.');
+      }
+    });
+
+    line.append(info, del);
+    managedList.appendChild(line);
+
+    const publicLine = document.createElement('div');
+    publicLine.className = 'fixture-item';
+
+    const publicInfo = document.createElement('div');
+    publicInfo.innerHTML = `<strong></strong><small></small>`;
+    publicInfo.querySelector('strong').textContent = f.opponent;
+    publicInfo.querySelector('small').textContent =
+      `${f.date}${f.venue ? ' • ' + f.venue : ''}`;
+
+    const score = document.createElement('strong');
+    score.textContent =
+      f.status === 'result' ? (f.score || 'Result') : 'Upcoming';
+
+    publicLine.append(publicInfo, score);
+
+    (f.status === 'result' ? res : up).appendChild(publicLine);
+  });
+
+  if (!up.children.length) {
+    up.innerHTML = '<div class="empty">No upcoming fixtures have been published yet.</div>';
+  }
+
+  if (!res.children.length) {
+    res.innerHTML = '<div class="empty">Match results will appear here after games are played.</div>';
+  }
+}
+
+function startFixtureManager() {
+  const firebase = window.estadioFirebase;
+  if (!firebase) return;
+
+  const {
+    auth,
+    db,
+    collection,
+    onSnapshot,
+    addDoc,
+    onAuthStateChanged
+  } = firebase;
+
+  onAuthStateChanged(auth, user => {
+    const isAdmin = !!(
+      user &&
+      user.email === 'kidluffy723@gmail.com' &&
+      user.emailVerified
+    );
+
+    window.isEstadioAdmin = isAdmin;
+
+    fixtureForm.hidden = !isAdmin;
+    managedList.hidden = !isAdmin;
+    fixtureToast.hidden = !isAdmin;
+  });
+
+  onSnapshot(collection(db, 'matchFixtures'), snapshot => {
+    managedFixtures = snapshot.docs.map(document => ({
+      id: document.id,
+      ...document.data()
+    }));
+
+    renderFixtures();
+  }, error => {
+    console.error('Fixture loading error:', error);
+    showFixtureToast('Could not load fixtures.');
+  });
+
+  fixtureForm.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    if (!window.isEstadioAdmin) return;
+
+    const fixture = {
+      opponent: document.getElementById('opponent').value.trim(),
+      date: document.getElementById('matchDate').value,
+      venue: document.getElementById('venue').value.trim(),
+      status: document.getElementById('matchType').value,
+      score: document.getElementById('score').value.trim()
+    };
+
+    try {
+      await addDoc(collection(db, 'matchFixtures'), fixture);
+      fixtureForm.reset();
+      showFixtureToast('Fixture saved successfully.');
+    } catch (error) {
+      console.error(error);
+      showFixtureToast('Could not save fixture. Please try again.');
+    }
+  });
+}
+
+if (window.estadioFirebase) {
+  startFixtureManager();
+} else {
+  window.addEventListener('estadio-firebase-ready', startFixtureManager, {
+    once: true
+  });
+}
 
 </script>
 </body></html>
