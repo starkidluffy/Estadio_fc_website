@@ -642,6 +642,9 @@ onSnapshot(collection(db, 'matchRatings'), snapshot => {
 }, error => {
   console.error('Could not load match ratings:', error);
 });
+
+} // End of startFirebasePlayerStats()
+  
 // Wait for Firebase to initialise.
 if (window.estadioFirebase) {
   startFirebasePlayerStats();
