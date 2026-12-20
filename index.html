@@ -566,32 +566,82 @@ onAuthStateChanged(auth, user => {
   });
 });
 
-  // Load shared statistics for every visitor.
-  onSnapshot(collection(db, 'playerStats'), snapshot => {
-    playerStats = {};
+ // Load shared statistics for every visitor.
+onSnapshot(collection(db, 'playerStats'), snapshot => {
+  playerStats = {};
 
-    snapshot.forEach(document => {
-      const data = document.data();
-      if (data.playerName) {
-        playerStats[data.playerName] = data;
-      }
-    });
-
-    playerCards.forEach(card => {
-      const name = card.dataset.name;
-      const stats = playerStats[name] || {
-        apps: 0, goals: 0, assists: 0
-      };
-
-      card.querySelectorAll('.player-profile input').forEach(input => {
-        input.value = stats[input.dataset.stat] ?? 0;
-      });
-    });
-  }, error => {
-    console.error('Could not load player statistics:', error);
+  snapshot.forEach(document => {
+    const data = document.data();
+    if (data.playerName) {
+      playerStats[data.playerName] = data;
+    }
   });
-}
 
+  playerCards.forEach(card => {
+    const name = card.dataset.name;
+    const stats = playerStats[name] || {
+      apps: 0, goals: 0, assists: 0
+    };
+
+    card.querySelectorAll('.player-profile input[data-stat]').forEach(input => {
+      input.value = stats[input.dataset.stat] ?? 0;
+    });
+  });
+}, error => {
+  console.error('Could not load player statistics:', error);
+});
+
+// Load match ratings for every visitor.
+onSnapshot(collection(db, 'matchRatings'), snapshot => {
+  const ratingsByPlayer = {};
+
+  snapshot.forEach(document => {
+    const data = document.data();
+
+    if (!ratingsByPlayer[data.playerName]) {
+      ratingsByPlayer[data.playerName] = [];
+    }
+
+    ratingsByPlayer[data.playerName].push(data);
+  });
+
+  playerCards.forEach(card => {
+    const name = card.dataset.name;
+    const profile = card.querySelector('.player-profile');
+
+    const ratings = (ratingsByPlayer[name] || [])
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    const averageElement = profile.querySelector('[data-rating-average]');
+    const latestElement = profile.querySelector('[data-rating-latest]');
+    const historyElement = profile.querySelector('[data-rating-history]');
+
+    if (ratings.length === 0) {
+      averageElement.textContent = '—';
+      latestElement.textContent = '—';
+      historyElement.textContent = 'No match ratings yet.';
+      return;
+    }
+
+    const total = ratings.reduce((sum, item) => sum + item.rating, 0);
+    const average = total / ratings.length;
+
+    averageElement.textContent = average.toFixed(1);
+    latestElement.textContent = ratings[0].rating.toFixed(1);
+
+    historyElement.replaceChildren();
+
+    ratings.slice(0, 5).forEach(item => {
+      const entry = document.createElement('p');
+      entry.textContent =
+        `${item.rating.toFixed(1)}/10 — ${new Date(item.createdAt).toLocaleDateString()}`;
+
+      historyElement.appendChild(entry);
+    });
+  });
+}, error => {
+  console.error('Could not load match ratings:', error);
+});
 // Wait for Firebase to initialise.
 if (window.estadioFirebase) {
   startFirebasePlayerStats();
