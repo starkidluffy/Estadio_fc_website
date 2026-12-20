@@ -400,7 +400,7 @@ function startFirebasePlayerStats() {
   const fb = window.estadioFirebase;
   if (!fb) return;
 
-  const { auth, db, collection, doc, onSnapshot, setDoc, onAuthStateChanged } = fb;
+const { auth, db, collection, doc, onSnapshot, setDoc, addDoc, onAuthStateChanged } = fb;
 
   function playerDocumentId(name) {
     return name.trim().toLowerCase().replace(/\s+/g, '-');
@@ -450,8 +450,8 @@ function startFirebasePlayerStats() {
       card.classList.toggle('expanded');
     });
 
-    const inputs = profile.querySelectorAll('input');
-    const saveButton = profile.querySelector('button');
+   const inputs = profile.querySelectorAll('input[data-stat]');
+   const saveButton = profile.querySelector('button:not([data-save-rating])');
 
     function updateProfile() {
       const stats = playerStats[playerName] || {
@@ -494,28 +494,77 @@ function startFirebasePlayerStats() {
         saveButton.textContent = 'Save player stats';
       }, 1500);
     });
+// Save individual player match ratings.
+const ratingInput = profile.querySelector('[data-match-rating]');
+const ratingButton = profile.querySelector('[data-save-rating]');
 
+ratingButton.addEventListener('click', async () => {
+  if (!isEstadioAdmin) return;
+
+  const rating = Number(ratingInput.value);
+
+  if (
+    ratingInput.value.trim() === '' ||
+    !Number.isFinite(rating) ||
+    rating < 0 ||
+    rating > 10
+  ) {
+    alert('Enter a valid rating between 0 and 10.');
+    return;
+  }
+
+  ratingButton.disabled = true;
+  ratingButton.textContent = 'Saving...';
+
+  try {
+    await addDoc(collection(db, 'matchRatings'), {
+      playerName,
+      rating,
+      createdAt: Date.now()
+    });
+
+    ratingInput.value = '';
+    ratingButton.textContent = 'Saved!';
+  } catch (error) {
+    console.error('Rating save error:', error);
+    ratingButton.textContent = 'Save failed';
+  }
+
+  ratingButton.disabled = false;
+
+  setTimeout(() => {
+    ratingButton.textContent = 'Save match rating';
+  }, 1500);
+});
+    
     updateProfile();
   });
 
   // Detect whether the signed-in account is the authorised admin.
-  onAuthStateChanged(auth, user => {
-    isEstadioAdmin =
-      !!user &&
-      user.email === 'kidluffy723@gmail.com' &&
-      user.emailVerified === true;
+onAuthStateChanged(auth, user => {
+  isEstadioAdmin =
+    !!user &&
+    user.email === 'kidluffy723@gmail.com' &&
+    user.emailVerified === true;
 
-    playerCards.forEach(card => {
-      const inputs = card.querySelectorAll('.player-profile input');
-      const saveButton = card.querySelector('.player-profile button');
+  playerCards.forEach(card => {
+    const profile = card.querySelector('.player-profile');
 
-      inputs.forEach(input => {
-        input.disabled = !isEstadioAdmin;
-      });
+    const inputs = profile.querySelectorAll('input[data-stat]');
+    const saveButton = profile.querySelector(
+      'button:not([data-save-rating])'
+    );
 
-      saveButton.hidden = !isEstadioAdmin;
+    inputs.forEach(input => {
+      input.disabled = !isEstadioAdmin;
     });
+
+    saveButton.hidden = !isEstadioAdmin;
+
+    const ratingAdmin = profile.querySelector('.rating-admin');
+    ratingAdmin.hidden = !isEstadioAdmin;
   });
+});
 
   // Load shared statistics for every visitor.
   onSnapshot(collection(db, 'playerStats'), snapshot => {
