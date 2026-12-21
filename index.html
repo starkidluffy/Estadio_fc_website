@@ -1607,8 +1607,10 @@ function listenForVotingResults(matchId) {
     votingResultsUnsubscribe = null;
   }
 
-  votingResultsUnsubscribe = onSnapshot(
-    doc(db, 'matchResults', matchId),
+ const firebase = window.estadioFirebase;
+
+votingResultsUnsubscribe = firebase.onSnapshot(
+  firebase.doc(firebase.db, 'matchResults', matchId),
     snapshot => {
       if (snapshot.exists()) {
         renderVotingResults(snapshot.data());
