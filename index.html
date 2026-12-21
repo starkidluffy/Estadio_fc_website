@@ -1220,6 +1220,113 @@ function startFixtureManager() {
     );
 
     window.isEstadioAdmin = isAdmin;
+    renderVotingAdmin();
+    document.getElementById('openVoting').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin) return;
+
+  const matchId = votingMatchSelect.value;
+  const match = managedFixtures.find(f => f.id === matchId);
+
+  if (!match) {
+    showVotingMessage('Please select a completed match.');
+    return;
+  }
+
+  try {
+    const { db, doc, setDoc } = window.estadioFirebase;
+
+    await setDoc(doc(db, 'matchVoting', matchId), {
+      matchId,
+      opponent: match.opponent,
+      date: match.date,
+      score: match.score || '',
+      venue: match.venue || '',
+      status: 'open'
+    });
+
+    showVotingMessage('Voting opened successfully!');
+  } catch (error) {
+    console.error(error);
+    showVotingMessage('Could not open voting.');
+  }
+});
+    document.getElementById('closeVoting').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin || !activeVoting) {
+    showVotingMessage('There is no open match to close.');
+    return;
+  }
+
+  if (!confirm('Close voting and publish the results?')) return;
+
+  try {
+    const { db, doc, getDocs, collection, setDoc } =
+      window.estadioFirebase;
+
+    const matchId = activeVoting.id;
+    const snapshot = await getDocs(collection(db, 'matchVotes'));
+
+    const votes = snapshot.docs
+      .map(d => d.data())
+      .filter(v => v.matchId === matchId);
+
+    if (!votes.length) {
+      showVotingMessage('No votes have been submitted yet.');
+      return;
+    }
+
+    const players = getVotingPlayers();
+
+    const results = players.map(player => {
+      const ratings = votes
+        .map(v => v.ratings?.[player.id])
+        .filter(r => Number.isFinite(r));
+
+      const motmVotes = votes.filter(
+        v => v.motm === player.id
+      ).length;
+
+      const average = ratings.length
+        ? ratings.reduce((sum, r) => sum + r, 0) / ratings.length
+        : 0;
+
+      return {
+        id: player.id,
+        name: player.name,
+        averageRating: Number(average.toFixed(2)),
+        motmVotes,
+        motmPercentage: Number(
+          ((motmVotes / votes.length) * 100).toFixed(1)
+        )
+      };
+    });
+
+    results.sort((a, b) =>
+      b.averageRating - a.averageRating
+    );
+
+    await setDoc(doc(db, 'matchResults', matchId), {
+      matchId,
+      opponent: activeVoting.opponent,
+      date: activeVoting.date,
+      totalVotes: votes.length,
+      players: results,
+      topThree: results.slice(0, 3),
+      playerOfTheMatch: results[0],
+      publishedAt: new Date().toISOString()
+    });
+
+    await setDoc(
+      doc(db, 'matchVoting', matchId),
+      { status: 'closed' },
+      { merge: true }
+    );
+
+    showVotingMessage('Voting closed. Results published!');
+  } catch (error) {
+    console.error('Closing voting error:', error);
+    showVotingMessage('Could not close voting. Please try again.');
+  }
+});
 
     fixtureForm.hidden = !isAdmin;
     managedList.hidden = !isAdmin;
@@ -1233,6 +1340,7 @@ function startFixtureManager() {
     }));
 
     renderFixtures();
+    renderVotingAdmin();
   }, error => {
     console.error('Fixture loading error:', error);
     showFixtureToast('Could not load fixtures.');
@@ -1389,6 +1497,34 @@ showVotingMessage(
 
   onAuthStateChanged(auth, user => {
     votingUser = user || null;
+    renderVotingForm();
+    function renderVotingAdmin() {
+  if (!window.isEstadioAdmin) {
+    votingAdmin.hidden = true;
+    return;
+  }
+
+  votingAdmin.hidden = false;
+
+  const completedMatches = managedFixtures.filter(
+    match => match.status === 'result'
+  );
+
+  votingMatchSelect.innerHTML = '';
+
+  if (!completedMatches.length) {
+    votingMatchSelect.innerHTML =
+      '<option value="">No completed matches available</option>';
+    return;
+  }
+
+  completedMatches.forEach(match => {
+    const option = document.createElement('option');
+    option.value = match.id;
+    option.textContent = `${match.opponent} — ${match.date}`;
+    votingMatchSelect.appendChild(option);
+  });
+}
     votingLogin.hidden = !!user;
 
     if (user) {
