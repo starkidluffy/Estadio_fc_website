@@ -1285,5 +1285,48 @@ function showVotingMessage(message) {
   votingMessage.textContent = message;
   votingMessage.classList.add('show');
 }
+    function startMatchVoting() {
+  const firebase = window.estadioFirebase;
+  if (!firebase) return;
+
+  const {
+    db,
+    collection,
+    onSnapshot
+  } = firebase;
+
+  onSnapshot(collection(db, 'matchVoting'), snapshot => {
+    const openMatch = snapshot.docs
+      .map(document => ({
+        id: document.id,
+        ...document.data()
+      }))
+      .find(match => match.status === 'open');
+
+    activeVoting = openMatch || null;
+
+    if (activeVoting) {
+      votingStatus.textContent = 'Voting is currently OPEN!';
+      votingMatch.textContent =
+        `ESTADIO FC vs ${activeVoting.opponent} — ${activeVoting.date}`;
+    } else {
+      votingStatus.textContent = 'No match voting is currently open.';
+      votingMatch.textContent = '';
+      votingForm.innerHTML = '';
+      votingResults.innerHTML = '';
+    }
+  }, error => {
+    console.error('Voting loading error:', error);
+    showVotingMessage('Could not load voting information.');
+  });
+}
+
+if (window.estadioFirebase) {
+  startMatchVoting();
+} else {
+  window.addEventListener('estadio-firebase-ready', startMatchVoting, {
+    once: true
+  });
+}
 </script>
 </body></html>
