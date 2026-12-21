@@ -1703,6 +1703,19 @@ function populateVotingMatches() {
     `).join('')}
   `;
 }
+    function renderVotingAdmin() {
+  const isAdmin = !!(
+    votingUser &&
+    votingUser.email === 'kidluffy723@gmail.com' &&
+    votingUser.emailVerified
+  );
+
+  votingAdmin.hidden = !isAdmin;
+
+  if (isAdmin) {
+    populateVotingMatches();
+  }
+}
 
 // Open voting.
 openVoting.addEventListener('click', async () => {
