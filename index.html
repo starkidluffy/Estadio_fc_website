@@ -708,10 +708,8 @@ import {
   });
 
 
-  window.estadioFirebase = {
+window.estadioFirebase = {
   auth,
-  GoogleAuthProvider,
-  signInWithPopup,
   db,
   collection,
   doc,
@@ -721,9 +719,10 @@ import {
   deleteDoc,
   getDocs,
   getDoc,
-  onAuthStateChanged
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup
 };
-
 window.dispatchEvent(new Event("estadio-firebase-ready"));
   console.log("ESTADIO FC Firebase connected.");
 </script>
@@ -1399,10 +1398,7 @@ function showVotingMessage(message) {
 // ESTADIO FC - MATCH VOTING SYSTEM
 // ==========================================
 
-var auth, db, collection, doc, onSnapshot, setDoc;
-var getDocs, getDoc, onAuthStateChanged;
-var GoogleAuthProvider, signInWithPopup;
-
+var votingFirebase;
 votingStatus = document.getElementById('votingStatus');
 
 let votingUnsubscribe = null;
@@ -1495,7 +1491,10 @@ votingForm.addEventListener('submit', async e => {
     const matchId = activeVoting.matchId;
     const voteId = `${matchId}_${votingUser.uid}`;
 
-    const existingVote = await getDoc(doc(db, 'matchVotes', voteId));
+const firebase = window.estadioFirebase;
+const existingVote = await firebase.getDoc(
+  firebase.doc(firebase.db, 'matchVotes', voteId)
+);
 
     if (existingVote.exists()) {
       showVotingMessage('You have already voted in this match.');
@@ -1521,7 +1520,7 @@ votingForm.addEventListener('submit', async e => {
       throw new Error('Please select your Player of the Match.');
     }
 
-    await setDoc(doc(db, 'matchVotes', voteId), {
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchVotes', voteId), {
       uid: votingUser.uid,
       matchId,
       ratings,
@@ -1543,21 +1542,29 @@ votingForm.addEventListener('submit', async e => {
 // Google sign-in.
 votingLogin.addEventListener('click', async () => {
   try {
-    const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    const firebase = window.estadioFirebase;
+    const provider = new firebase.GoogleAuthProvider();
+
+    await firebase.signInWithPopup(firebase.auth, provider);
+
     showVotingMessage('You are signed in successfully.');
   } catch (error) {
     console.error('Google sign-in error:', error);
     showVotingMessage('Google sign-in failed. Please try again.');
   }
 });
+});
 
 // Check whether the current user has already voted.
 async function checkExistingVote() {
   if (!votingUser || !activeVoting) return false;
 
+  const firebase = window.estadioFirebase;
   const voteId = `${activeVoting.matchId}_${votingUser.uid}`;
-  const vote = await getDoc(doc(db, 'matchVotes', voteId));
+
+  const vote = await firebase.getDoc(
+    firebase.doc(firebase.db, 'matchVotes', voteId)
+  );
 
   return vote.exists();
 }
@@ -1619,7 +1626,9 @@ function startMatchVoting() {
   if (votingStarted) return;
   votingStarted = true;
 
-  onSnapshot(collection(db, 'matchVoting'), snapshot => {
+ window.estadioFirebase.onSnapshot(
+  window.estadioFirebase.collection(window.estadioFirebase.db, 'matchVoting'),
+  snapshot => {
     const openMatch = snapshot.docs
       .map(item => ({...item.data(), matchId: item.id}))
       .find(item => item.status === 'open');
@@ -1724,7 +1733,11 @@ openVoting.addEventListener('click', async () => {
   }
 
   try {
-    await setDoc(doc(db, 'matchVoting', matchId), {
+    const firebase = window.estadioFirebase;
+
+await firebase.setDoc(
+  firebase.doc(firebase.db, 'matchVoting', matchId),
+  {
       matchId,
       opponent: match.opponent,
       date: match.date,
@@ -1752,7 +1765,11 @@ closeVoting.addEventListener('click', async () => {
   const matchId = activeVoting.matchId;
 
   try {
-    const votesSnapshot = await getDocs(collection(db, 'matchVotes'));
+   const firebase = window.estadioFirebase;
+
+const votesSnapshot = await firebase.getDocs(
+  firebase.collection(firebase.db, 'matchVotes')
+);
 
     const votes = votesSnapshot.docs
       .map(item => item.data())
@@ -1798,7 +1815,7 @@ closeVoting.addEventListener('click', async () => {
       b.averageRating - a.averageRating
     )[0];
 
-    await setDoc(doc(db, 'matchResults', matchId), {
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchResults', matchId), {
       matchId,
       totalVotes: votes.length,
       topThree,
@@ -1806,7 +1823,7 @@ closeVoting.addEventListener('click', async () => {
       publishedAt: new Date().toISOString()
     });
 
-    await setDoc(doc(db, 'matchVoting', matchId), {
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchVoting', matchId), {
       status: 'closed',
       closedAt: new Date().toISOString()
     }, { merge: true });
@@ -1825,19 +1842,7 @@ function initializeVotingFirebase() {
 
   const firebase = window.estadioFirebase;
 
-  auth = firebase.auth;
-  db = firebase.db;
-  collection = firebase.collection;
-  doc = firebase.doc;
-  onSnapshot = firebase.onSnapshot;
-  setDoc = firebase.setDoc;
-  getDocs = firebase.getDocs;
-  getDoc = firebase.getDoc;
-  onAuthStateChanged = firebase.onAuthStateChanged;
-  GoogleAuthProvider = firebase.GoogleAuthProvider;
-  signInWithPopup = firebase.signInWithPopup;
-
-  onAuthStateChanged(auth, user => {
+  onAuthStateChanged(firebase.auth, user => {
     votingUser = user;
     votingLogin.hidden = !!user;
     renderVotingAdmin();
