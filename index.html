@@ -1395,44 +1395,154 @@ function showVotingMessage(message) {
   votingMessage.textContent = message;
   votingMessage.classList.add('show');
 }
-    function getVotingPlayers() {
-  return playerCards.map(card => ({
+  // ==========================================
+// ESTADIO FC - MATCH VOTING SYSTEM
+// ==========================================
+
+const {
+  auth,
+  db,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  getDocs,
+  getDoc,
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup
+} = window.estadioFirebase;
+
+const votingStatus = document.getElementById('votingStatus');
+const votingMatch = document.getElementById('votingMatch');
+const votingForm = document.getElementById('votingForm');
+const votingResults = document.getElementById('votingResults');
+const votingLogin = document.getElementById('votingLogin');
+const votingMessage = document.getElementById('votingMessage');
+const votingAdmin = document.getElementById('votingAdmin');
+const votingMatchSelect = document.getElementById('votingMatchSelect');
+const openVoting = document.getElementById('openVoting');
+const closeVoting = document.getElementById('closeVoting');
+
+let votingUser = null;
+let activeVoting = null;
+let votingUnsubscribe = null;
+let votingResultsUnsubscribe = null;
+let votingStarted = false;
+
+// Get all registered players.
+function getVotingPlayers() {
+  return Array.from(playerCards).map(card => ({
     name: card.dataset.name,
     id: card.dataset.name.trim().toLowerCase().replace(/\s+/g, '-')
   }));
 }
-    function renderVotingForm() {
-  if (!activeVoting || !votingUser) {
+
+// Display voting messages.
+function showVotingMessage(message) {
+  if (votingMessage) {
+    votingMessage.textContent = message;
+  }
+}
+
+// Build the player rating and MOTM form.
+function renderVotingForm() {
+  if (!activeVoting || activeVoting.status !== 'open' || !votingUser) {
     votingForm.innerHTML = '';
     return;
   }
-      votingForm.addEventListener('submit', async e => {
+
+  const players = getVotingPlayers();
+
+  votingForm.innerHTML = `
+    <form id="playerVotingForm">
+
+      <h3>Rate every player's performance</h3>
+      <p>Give each player a rating from 1 to 10.</p>
+
+      <div class="voting-player-list">
+        ${players.map(player => `
+          <div class="voting-player-row">
+            <label for="rating-${player.id}">
+              ${player.name}
+            </label>
+
+            <select
+              id="rating-${player.id}"
+              name="rating-${player.id}"
+              required
+            >
+              <option value="">Select rating</option>
+              ${Array.from({length: 10}, (_, i) => `
+                <option value="${i + 1}">${i + 1}/10</option>
+              `).join('')}
+            </select>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3>Vote for Player of the Match</h3>
+
+      <select id="motmPlayer" required>
+        <option value="">Select Player of the Match</option>
+        ${players.map(player => `
+          <option value="${player.id}">${player.name}</option>
+        `).join('')}
+      </select>
+
+      <button class="btn primary" type="submit">
+        Submit my vote
+      </button>
+
+    </form>
+  `;
+}
+
+// Submit a vote.
+votingForm.addEventListener('submit', async e => {
   if (e.target.id !== 'playerVotingForm') return;
 
   e.preventDefault();
 
   if (!votingUser || !activeVoting) {
-    showVotingMessage('Please sign in and select an open match.');
+    showVotingMessage('Please sign in before voting.');
     return;
   }
 
-  const form = e.target;
-  const { db, doc, getDoc, setDoc } = window.estadioFirebase;
-
-  const ratings = {};
-
-  form.querySelectorAll('select[name^="rating-"]').forEach(select => {
-    const playerId = select.name.replace('rating-', '');
-    ratings[playerId] = Number(select.value);
-  });
-
-  const motm = form.querySelector('[name="motm"]').value;
-  const matchId = activeVoting.id;
-  const voteId = `${matchId}_${votingUser.uid}`;
+  const submitButton = e.target.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
 
   try {
- const voteRef = doc(db, 'matchVotes', voteId);
-    await setDoc(voteRef, {
+    const matchId = activeVoting.matchId;
+    const voteId = `${matchId}_${votingUser.uid}`;
+
+    const existingVote = await getDoc(doc(db, 'matchVotes', voteId));
+
+    if (existingVote.exists()) {
+      showVotingMessage('You have already voted in this match.');
+      return;
+    }
+
+    const ratings = {};
+
+    getVotingPlayers().forEach(player => {
+      const select = document.getElementById(`rating-${player.id}`);
+      const rating = Number(select.value);
+
+      if (!rating || rating < 1 || rating > 10) {
+        throw new Error(`Please rate ${player.name}.`);
+      }
+
+      ratings[player.id] = rating;
+    });
+
+    const motm = document.getElementById('motmPlayer').value;
+
+    if (!motm) {
+      throw new Error('Please select your Player of the Match.');
+    }
+
+    await setDoc(doc(db, 'matchVotes', voteId), {
       uid: votingUser.uid,
       matchId,
       ratings,
@@ -1440,146 +1550,326 @@ function showVotingMessage(message) {
       createdAt: new Date().toISOString()
     });
 
-    showVotingMessage('Your votes have been submitted successfully!');
-    form.reset();
-showVotingMessage(
-  'Vote not accepted. You may have already voted or voting may be closed.'
-);
+    showVotingMessage('Your vote has been submitted successfully!');
+    votingForm.innerHTML = '<p>Thank you for voting. Your vote cannot be changed.</p>';
+
+  } catch (error) {
+    console.error('Voting error:', error);
+    showVotingMessage(error.message || 'Unable to submit your vote.');
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
-  const players = getVotingPlayers();
-
-  votingForm.innerHTML = `
-    <h3>Rate the players</h3>
-    <form id="playerVotingForm">
-      ${players.map(player => `
-        <div class="voting-player">
-          <label>
-            <strong>${player.name}</strong>
-          </label>
-          <select name="rating-${player.id}" required>
-            <option value="">Select rating</option>
-            ${Array.from({length: 10}, (_, i) =>
-              `<option value="${i + 1}">${i + 1}/10</option>`
-            ).join('')}
-          </select>
-        </div>
-      `).join('')}
-
-      <h3>Player of the Match</h3>
-      <select name="motm" required>
-        <option value="">Choose your Player of the Match</option>
-        ${players.map(player =>
-          `<option value="${player.id}">${player.name}</option>`
-        ).join('')}
-      </select>
-
-      <button class="btn primary" type="submit">
-        Submit my votes
-      </button>
-    </form>
-  `;
-}
-    votingLogin.addEventListener('click', async () => {
+// Google sign-in.
+votingLogin.addEventListener('click', async () => {
   try {
-    const { auth, GoogleAuthProvider, signInWithPopup } =
-      window.estadioFirebase;
-
-    await signInWithPopup(auth, new GoogleAuthProvider());
-showVotingMessage('Your votes have been submitted successfully!');
-form.reset();
-
-} catch (error) {
-  console.error('Vote submission error:', error);
-  showVotingMessage(
-    'Vote not accepted. You may have already voted or voting may be closed.'
-  );
-}
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+    showVotingMessage('You are signed in successfully.');
+  } catch (error) {
+    console.error('Google sign-in error:', error);
+    showVotingMessage('Google sign-in failed. Please try again.');
+  }
 });
-    
-  votingAdmin.hidden = false;
 
-  const completedMatches = managedFixtures.filter(
-    match => match.status === 'result'
-  );
+// Check whether the current user has already voted.
+async function checkExistingVote() {
+  if (!votingUser || !activeVoting) return false;
 
-  votingMatchSelect.innerHTML = '';
+  const voteId = `${activeVoting.matchId}_${votingUser.uid}`;
+  const vote = await getDoc(doc(db, 'matchVotes', voteId));
 
-  if (!completedMatches.length) {
-    votingMatchSelect.innerHTML =
-      '<option value="">No completed matches available</option>';
+  return vote.exists();
+}
+
+// Render published results.
+function renderVotingResults(result) {
+  if (!result) {
+    votingResults.innerHTML = '';
     return;
   }
 
-  completedMatches.forEach(match => {
-    const option = document.createElement('option');
-    option.value = match.id;
-    option.textContent = `${match.opponent} — ${match.date}`;
-    votingMatchSelect.appendChild(option);
-  });
-}
-    votingLogin.hidden = !!user;
+  const players = result.topThree || [];
 
-    if (user) {
-      showVotingMessage(
-        `Signed in as ${user.email}. You can participate in match voting.`
-      );
-    } else {
-      showVotingMessage('Sign in with Google to participate in voting.');
+  votingResults.innerHTML = `
+    <h3>Player of the Match results</h3>
+
+    ${players.map((player, index) => `
+      <div class="voting-result-row">
+        <strong>${index + 1}. ${player.name}</strong>
+        <span>
+          Average rating: ${Number(player.averageRating).toFixed(2)}/10
+        </span>
+        <span>
+          MOTM votes: ${Number(player.votePercentage).toFixed(1)}%
+        </span>
+      </div>
+    `).join('')}
+
+    <h3>
+      🏆 Player of the Match:
+      ${result.winner || 'Not available'}
+    </h3>
+
+    <p>Total votes: ${result.totalVotes || 0}</p>
+  `;
+}
+
+// Listen for published results.
+function listenForVotingResults(matchId) {
+  if (votingResultsUnsubscribe) {
+    votingResultsUnsubscribe();
+    votingResultsUnsubscribe = null;
+  }
+
+  votingResultsUnsubscribe = onSnapshot(
+    doc(db, 'matchResults', matchId),
+    snapshot => {
+      if (snapshot.exists()) {
+        renderVotingResults(snapshot.data());
+      } else {
+        votingResults.innerHTML = '';
+      }
     }
-  });
+  );
 }
 
-if (window.estadioFirebase) {
-  startVotingAuth();
-} else {
-  window.addEventListener('estadio-firebase-ready', startVotingAuth, {
-    once: true
-  });
-}
-    function startMatchVoting() {
-  const firebase = window.estadioFirebase;
-  if (!firebase) return;
-
-  const {
-    db,
-    collection,
-    onSnapshot
-  } = firebase;
+// Listen for active voting sessions.
+function startMatchVoting() {
+  if (votingStarted) return;
+  votingStarted = true;
 
   onSnapshot(collection(db, 'matchVoting'), snapshot => {
     const openMatch = snapshot.docs
-      .map(document => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .find(match => match.status === 'open');
+      .map(item => ({...item.data(), matchId: item.id}))
+      .find(item => item.status === 'open');
 
-    activeVoting = openMatch || null;
-renderVotingForm();
-    
-    if (activeVoting) {
-      votingStatus.textContent = 'Voting is currently OPEN!';
-      votingMatch.textContent =
-        `ESTADIO FC vs ${activeVoting.opponent} — ${activeVoting.date}`;
-    } else {
+    if (!openMatch) {
+      activeVoting = null;
       votingStatus.textContent = 'No match voting is currently open.';
-      votingMatch.textContent = '';
+      votingMatch.innerHTML = '';
       votingForm.innerHTML = '';
       votingResults.innerHTML = '';
+
+      const closedMatch = snapshot.docs
+        .map(item => ({...item.data(), matchId: item.id}))
+        .filter(item => item.status === 'closed')
+        .sort((a, b) => String(b.closedAt || '').localeCompare(String(a.closedAt || '')))[0];
+
+      if (closedMatch) {
+        votingStatus.textContent = 'Voting is closed. Published results:';
+        votingMatch.innerHTML = `
+          <p>${closedMatch.opponent || 'Match'} — ${closedMatch.date || ''}</p>
+        `;
+        listenForVotingResults(closedMatch.matchId);
+      }
+
+      return;
     }
-  }, error => {
-    console.error('Voting loading error:', error);
-    showVotingMessage('Could not load voting information.');
+
+    activeVoting = openMatch;
+
+    votingStatus.textContent = 'Voting is currently open!';
+    votingMatch.innerHTML = `
+      <h3>ESTADIO FC vs ${openMatch.opponent || 'Opponent'}</h3>
+      <p>${openMatch.date || ''}</p>
+    `;
+
+    votingResults.innerHTML = '';
+
+    listenForVotingResults(openMatch.matchId);
+
+    if (votingUser) {
+      checkExistingVote().then(alreadyVoted => {
+        if (alreadyVoted) {
+          votingForm.innerHTML = '<p>You have already voted in this match.</p>';
+        } else {
+          renderVotingForm();
+        }
+      }).catch(error => {
+        console.error(error);
+        showVotingMessage('Unable to check your voting status.');
+      });
+    } else {
+      votingForm.innerHTML = '<p>Sign in with Google to rate players and vote.</p>';
+    }
   });
 }
 
+// Populate completed matches in admin selector.
+function populateVotingMatches() {
+  if (!votingMatchSelect) return;
+
+  const completedMatches = managedFixtures.filter(
+    fixture => fixture.status === 'result'
+  );
+
+  votingMatchSelect.innerHTML = `
+    <option value="">Select a completed match</option>
+    ${completedMatches.map(match => `
+      <option value="${match.id}">
+        ESTADIO FC vs ${match.opponent} (${match.date})
+      </option>
+    `).join('')}
+  `;
+}
+
+// Open voting.
+openVoting.addEventListener('click', async () => {
+  const matchId = votingMatchSelect.value;
+
+  if (!matchId) {
+    showVotingMessage('Please select a completed match.');
+    return;
+  }
+
+  const match = managedFixtures.find(item => item.id === matchId);
+
+  if (!match) {
+    showVotingMessage('Match not found.');
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, 'matchVoting', matchId), {
+      matchId,
+      opponent: match.opponent,
+      date: match.date,
+      score: match.score || '',
+      status: 'open',
+      openedAt: new Date().toISOString()
+    });
+
+    showVotingMessage('Voting has been opened.');
+  } catch (error) {
+    console.error(error);
+    showVotingMessage('Could not open voting.');
+  }
+});
+
+// Close voting and calculate results.
+closeVoting.addEventListener('click', async () => {
+  if (!activeVoting || activeVoting.status !== 'open') {
+    showVotingMessage('There is no active voting session.');
+    return;
+  }
+
+  if (!confirm('Close voting and publish the results?')) return;
+
+  const matchId = activeVoting.matchId;
+
+  try {
+    const votesSnapshot = await getDocs(collection(db, 'matchVotes'));
+
+    const votes = votesSnapshot.docs
+      .map(item => item.data())
+      .filter(vote => vote.matchId === matchId);
+
+    const players = getVotingPlayers();
+
+    const results = players.map(player => {
+      const ratings = votes
+        .map(vote => vote.ratings?.[player.id])
+        .filter(rating => Number.isFinite(rating));
+
+      const motmVotes = votes.filter(
+        vote => vote.motm === player.id
+      ).length;
+
+      const averageRating = ratings.length
+        ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
+        : 0;
+
+      const votePercentage = votes.length
+        ? (motmVotes / votes.length) * 100
+        : 0;
+
+      return {
+        id: player.id,
+        name: player.name,
+        averageRating,
+        voteCount: motmVotes,
+        votePercentage
+      };
+    });
+
+    results.sort((a, b) =>
+      b.averageRating - a.averageRating ||
+      b.voteCount - a.voteCount
+    );
+
+    const topThree = results.slice(0, 3);
+
+    const winner = [...results].sort((a, b) =>
+      b.voteCount - a.voteCount ||
+      b.averageRating - a.averageRating
+    )[0];
+
+    await setDoc(doc(db, 'matchResults', matchId), {
+      matchId,
+      totalVotes: votes.length,
+      topThree,
+      winner: votes.length ? winner.name : 'No votes submitted',
+      publishedAt: new Date().toISOString()
+    });
+
+    await setDoc(doc(db, 'matchVoting', matchId), {
+      status: 'closed',
+      closedAt: new Date().toISOString()
+    }, { merge: true });
+
+    showVotingMessage('Voting closed. Results have been published.');
+
+  } catch (error) {
+    console.error('Closing voting error:', error);
+    showVotingMessage('Unable to close voting and publish results.');
+  }
+});
+
+// Monitor user sign-in.
+onAuthStateChanged(auth, user => {
+  votingUser = user;
+
+  votingLogin.hidden = !!user;
+
+  const isAdmin = !!(
+    user &&
+    user.email === 'kidluffy723@gmail.com' &&
+    user.emailVerified
+  );
+
+  votingAdmin.hidden = !isAdmin;
+
+  if (isAdmin) {
+    populateVotingMatches();
+  }
+
+  if (activeVoting && user) {
+    checkExistingVote().then(alreadyVoted => {
+      if (alreadyVoted) {
+        votingForm.innerHTML = '<p>You have already voted in this match.</p>';
+      } else {
+        renderVotingForm();
+      }
+    }).catch(console.error);
+  } else if (activeVoting) {
+    votingForm.innerHTML = '<p>Sign in with Google to vote.</p>';
+  }
+});
+
+// Update admin match list when fixtures change.
+if (typeof managedFixtures !== 'undefined') {
+  populateVotingMatches();
+}
+
+window.addEventListener('estadio-firebase-ready', startMatchVoting);
+
 if (window.estadioFirebase) {
   startMatchVoting();
-} else {
-  window.addEventListener('estadio-firebase-ready', startMatchVoting, {
-    once: true
-  });
+}
+
+console.log('ESTADIO FC Match Voting System loaded.');
 }
 </script>
 </body></html>
