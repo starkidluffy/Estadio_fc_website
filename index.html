@@ -1486,24 +1486,17 @@ showVotingMessage(
       window.estadioFirebase;
 
     await signInWithPopup(auth, new GoogleAuthProvider());
-    showVotingMessage('Google sign-in successful. You can now vote.');
-  } catch (error) {
-    console.error('Voting login error:', error);
-    showVotingMessage('Google sign-in failed. Please try again.');
-  }
+showVotingMessage('Your votes have been submitted successfully!');
+form.reset();
+
+} catch (error) {
+  console.error('Vote submission error:', error);
+  showVotingMessage(
+    'Vote not accepted. You may have already voted or voting may be closed.'
+  );
+}
 });
-    function startVotingAuth() {
-  const { auth, onAuthStateChanged } = window.estadioFirebase;
-
-  onAuthStateChanged(auth, user => {
-    votingUser = user || null;
-    renderVotingForm();
-    function renderVotingAdmin() {
-  if (!window.isEstadioAdmin) {
-    votingAdmin.hidden = true;
-    return;
-  }
-
+    
   votingAdmin.hidden = false;
 
   const completedMatches = managedFixtures.filter(
