@@ -445,19 +445,31 @@ const { auth, db, collection, doc, onSnapshot, setDoc, addDoc, onAuthStateChange
   // Create player statistics profiles.
   playerCards.forEach(card => {
     const playerName = card.dataset.name;
-    if (playerName === 'kid') {
+const playerPhotos = {
+  kid: 'player-photos/kid.jpg',
+  jeff: 'player-photos/jeff.jpg',
+  teddy: 'player-photos/teddy.jpg',
+  njoro: 'player-photos/njoro.jpg',
+  steve: 'player-photos/steve.jpg',
+  ben: 'player-photos/ben.jpg',
+  ezra: 'player-photos/ezra.jpg'
+};
+
+const photoPath = playerPhotos[playerName];
+
+if (photoPath) {
   const initial = card.querySelector('.initial');
 
   if (initial) {
     const photo = document.createElement('img');
     photo.className = 'player-photo';
-    photo.src = 'player-photos/kid.jpg';
-    photo.alt = 'KID';
-
+    photo.src = photoPath;
+    photo.alt = playerName.toUpperCase();
     photo.onerror = () => photo.replaceWith(initial);
 
     initial.replaceWith(photo);
   }
+}
 }
     const profile = document.createElement('div');
     profile.className = 'player-profile';
