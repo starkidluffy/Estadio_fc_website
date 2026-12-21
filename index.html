@@ -1840,7 +1840,7 @@ function initializeVotingFirebase() {
 
   const firebase = window.estadioFirebase;
 
-  onAuthStateChanged(firebase.auth, user => {
+  firebase.onAuthStateChanged(firebase.auth, user => {
     votingUser = user;
     votingLogin.hidden = !!user;
     renderVotingAdmin();
