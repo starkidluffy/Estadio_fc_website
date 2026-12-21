@@ -308,7 +308,120 @@ body:has(.player.expanded)::before {
 <figure class="photo-card"><img src="IMG-20261116-WA0062.jpg" alt="ESTADIO FC players in red and black kits"><figcaption>Match day</figcaption></figure>
 <figure class="photo-card"><img src="IMG-20261018-WA0024.jpg" alt="ESTADIO FC players on the football pitch"><figcaption>Football family</figcaption></figure>
 <figure class="photo-card"><img src="IMG-20260525-WA0009.jpg" alt="ESTADIO FC formation graphic"><figcaption>Our formation</figcaption></figure>
+<div id="photoGallery"></div>
 </div></div></section>
+  
+<script>
+const galleryBox = document.getElementById('photoGallery');
+
+const newPhotos = Array.from({ length: 22 }, (_, i) => ({
+  src: `gallery/pic%20${i + 1}.jpg`,
+  caption: `ESTADIO FC moment ${i + 1}`
+}));
+
+newPhotos.forEach((photo, i) => {
+  const figure = document.createElement('figure');
+  figure.className = 'photo-card';
+
+  const img = document.createElement('img');
+  img.src = photo.src;
+  img.alt = photo.caption;
+  img.loading = 'lazy';
+
+  const caption = document.createElement('figcaption');
+  caption.textContent = photo.caption;
+
+  figure.append(img, caption);
+  figure.addEventListener('click', () => openPhoto(i));
+
+  galleryBox.appendChild(figure);
+});
+
+galleryBox.style.display = 'contents';
+
+const viewer = document.createElement('div');
+viewer.id = 'photoViewer';
+viewer.innerHTML = `
+  <button id="photoClose" aria-label="Close">✕</button>
+  <button id="photoPrev" aria-label="Previous">❮</button>
+  <div class="viewer-content">
+    <img id="viewerImage" alt="ESTADIO FC gallery photo">
+    <p id="viewerCaption"></p>
+    <p id="viewerCount"></p>
+  </div>
+  <button id="photoNext" aria-label="Next">❯</button>
+`;
+document.body.appendChild(viewer);
+
+const viewerStyle = document.createElement('style');
+viewerStyle.textContent = `
+  #photoViewer {
+    display:none; position:fixed; inset:0; z-index:99999;
+    background:rgba(0,0,0,.96); align-items:center;
+    justify-content:space-around; padding:15px;
+  }
+  #photoViewer.open { display:flex; }
+  #photoViewer button {
+    background:#d6a62e; color:#111; border:0;
+    padding:12px 16px; border-radius:6px;
+    font-size:20px; cursor:pointer;
+  }
+  #photoClose { position:absolute; top:18px; right:18px; }
+  .viewer-content { text-align:center; max-width:80%; }
+  #viewerImage {
+    max-width:100%; max-height:78vh; object-fit:contain;
+  }
+  #viewerCaption, #viewerCount { color:white; }
+  #photoGallery { display:grid; grid-template-columns:inherit; gap:inherit; }
+  @media(max-width:600px) {
+    #photoViewer { gap:8px; }
+    #photoViewer button { padding:9px; font-size:16px; }
+    .viewer-content { max-width:75%; }
+  }
+`;
+document.head.appendChild(viewerStyle);
+
+let currentPhoto = 0;
+
+function openPhoto(index) {
+  currentPhoto = index;
+  showPhoto();
+  viewer.classList.add('open');
+}
+
+function showPhoto() {
+  const photo = newPhotos[currentPhoto];
+  document.getElementById('viewerImage').src = photo.src;
+  document.getElementById('viewerCaption').textContent = photo.caption;
+  document.getElementById('viewerCount').textContent =
+    `${currentPhoto + 1} / ${newPhotos.length}`;
+}
+
+document.getElementById('photoPrev').onclick = () => {
+  currentPhoto = (currentPhoto - 1 + newPhotos.length) % newPhotos.length;
+  showPhoto();
+};
+
+document.getElementById('photoNext').onclick = () => {
+  currentPhoto = (currentPhoto + 1) % newPhotos.length;
+  showPhoto();
+};
+
+document.getElementById('photoClose').onclick = () =>
+  viewer.classList.remove('open');
+
+viewer.addEventListener('click', e => {
+  if (e.target === viewer) viewer.classList.remove('open');
+});
+
+document.addEventListener('keydown', e => {
+  if (!viewer.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') document.getElementById('photoNext').click();
+  if (e.key === 'ArrowLeft') document.getElementById('photoPrev').click();
+  if (e.key === 'Escape') viewer.classList.remove('open');
+});
+</script>
+
 <section id="shop" class="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Wear the badge</div><h2>ESTADIO <span class="gold">jersey shop</span></h2></div><p>Show your support in the club's black-and-gold colours.</p></div>
 <div class="shop-grid"><img class="shop-photo" src="estadio-home-jersey.webp" alt="Official black and gold ESTADIO FC jersey"><div class="shop-panel"><div class="eyebrow">Official club jersey</div><h3>ESTADIO FC Home Jersey</h3><p>Black performance-style shirt with gold ESTADIO details and club crest.</p><div class="shop-price">KSh 1,000</div><p>Jersey price: KSh 1,000. Stock is expected to arrive soon; ordering and payment details will be announced once the jerseys are available.</p><p><strong class="gold">Availability:</strong> Awaiting stock arrival</p><p><strong class="gold">Payment:</strong> To be added when stock arrives. No online payment is being collected yet.</p></div></div>
 </div></section>
