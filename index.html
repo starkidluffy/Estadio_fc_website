@@ -129,6 +129,49 @@ body:has(.player.expanded)::before {
   object-fit: contain !important;
   display: block;
 }
+  
+/* ESTADIO FC VIDEO HIGHLIGHTS */
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.video-card {
+  background: #111;
+  border: 1px solid rgba(214, 166, 46, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  border-color: #d6a62e;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-card h3 {
+  color: #d6a62e;
+  font-size: 16px;
+  margin: 14px 12px 4px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .video-gallery {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
