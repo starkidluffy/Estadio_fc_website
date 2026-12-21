@@ -1268,5 +1268,22 @@ if (window.estadioFirebase) {
   });
 }
 
+    // ESTADIO FC MATCH VOTING
+const votingLogin = document.getElementById('votingLogin');
+const votingAdmin = document.getElementById('votingAdmin');
+const votingStatus = document.getElementById('votingStatus');
+const votingMatch = document.getElementById('votingMatch');
+const votingForm = document.getElementById('votingForm');
+const votingResults = document.getElementById('votingResults');
+const votingMessage = document.getElementById('votingMessage');
+const votingMatchSelect = document.getElementById('votingMatchSelect');
+
+let votingUser = null;
+let activeVoting = null;
+
+function showVotingMessage(message) {
+  votingMessage.textContent = message;
+  votingMessage.classList.add('show');
+}
 </script>
 </body></html>
