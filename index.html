@@ -710,6 +710,8 @@ import {
 
   window.estadioFirebase = {
   auth,
+  GoogleAuthProvider,
+  signInWithPopup,
   db,
   collection,
   doc,
@@ -1285,6 +1287,127 @@ function showVotingMessage(message) {
   votingMessage.textContent = message;
   votingMessage.classList.add('show');
 }
+    function getVotingPlayers() {
+  return playerCards.map(card => ({
+    name: card.dataset.name,
+    id: card.dataset.name.trim().toLowerCase().replace(/\s+/g, '-')
+  }));
+}
+    function renderVotingForm() {
+  if (!activeVoting || !votingUser) {
+    votingForm.innerHTML = '';
+    return;
+  }
+      votingForm.addEventListener('submit', async e => {
+  if (e.target.id !== 'playerVotingForm') return;
+
+  e.preventDefault();
+
+  if (!votingUser || !activeVoting) {
+    showVotingMessage('Please sign in and select an open match.');
+    return;
+  }
+
+  const form = e.target;
+  const { db, doc, getDoc, setDoc } = window.estadioFirebase;
+
+  const ratings = {};
+
+  form.querySelectorAll('select[name^="rating-"]').forEach(select => {
+    const playerId = select.name.replace('rating-', '');
+    ratings[playerId] = Number(select.value);
+  });
+
+  const motm = form.querySelector('[name="motm"]').value;
+  const matchId = activeVoting.id;
+  const voteId = `${matchId}_${votingUser.uid}`;
+
+  try {
+ const voteRef = doc(db, 'matchVotes', voteId);
+    await setDoc(voteRef, {
+      uid: votingUser.uid,
+      matchId,
+      ratings,
+      motm,
+      createdAt: new Date().toISOString()
+    });
+
+    showVotingMessage('Your votes have been submitted successfully!');
+    form.reset();
+showVotingMessage(
+  'Vote not accepted. You may have already voted or voting may be closed.'
+);
+});
+
+  const players = getVotingPlayers();
+
+  votingForm.innerHTML = `
+    <h3>Rate the players</h3>
+    <form id="playerVotingForm">
+      ${players.map(player => `
+        <div class="voting-player">
+          <label>
+            <strong>${player.name}</strong>
+          </label>
+          <select name="rating-${player.id}" required>
+            <option value="">Select rating</option>
+            ${Array.from({length: 10}, (_, i) =>
+              `<option value="${i + 1}">${i + 1}/10</option>`
+            ).join('')}
+          </select>
+        </div>
+      `).join('')}
+
+      <h3>Player of the Match</h3>
+      <select name="motm" required>
+        <option value="">Choose your Player of the Match</option>
+        ${players.map(player =>
+          `<option value="${player.id}">${player.name}</option>`
+        ).join('')}
+      </select>
+
+      <button class="btn primary" type="submit">
+        Submit my votes
+      </button>
+    </form>
+  `;
+}
+    votingLogin.addEventListener('click', async () => {
+  try {
+    const { auth, GoogleAuthProvider, signInWithPopup } =
+      window.estadioFirebase;
+
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    showVotingMessage('Google sign-in successful. You can now vote.');
+  } catch (error) {
+    console.error('Voting login error:', error);
+    showVotingMessage('Google sign-in failed. Please try again.');
+  }
+});
+    function startVotingAuth() {
+  const { auth, onAuthStateChanged } = window.estadioFirebase;
+
+  onAuthStateChanged(auth, user => {
+    votingUser = user || null;
+    votingLogin.hidden = !!user;
+
+    if (user) {
+      showVotingMessage(
+        `Signed in as ${user.email}. You can participate in match voting.`
+      );
+    } else {
+      showVotingMessage('Sign in with Google to participate in voting.');
+    }
+  });
+}
+
+if (window.estadioFirebase) {
+  startVotingAuth();
+} else {
+  window.addEventListener('estadio-firebase-ready', startVotingAuth, {
+    once: true
+  });
+}
     function startMatchVoting() {
   const firebase = window.estadioFirebase;
   if (!firebase) return;
@@ -1304,7 +1427,8 @@ function showVotingMessage(message) {
       .find(match => match.status === 'open');
 
     activeVoting = openMatch || null;
-
+renderVotingForm();
+    
     if (activeVoting) {
       votingStatus.textContent = 'Voting is currently OPEN!';
       votingMatch.textContent =
