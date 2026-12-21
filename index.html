@@ -1664,11 +1664,14 @@ function startMatchVoting() {
       <p>${openMatch.date || ''}</p>
     `;
 
-    votingResults.innerHTML = '';
+   votingResults.innerHTML = '';
 
-    listenForVotingResults(openMatch.matchId);
+if (votingResultsUnsubscribe) {
+  votingResultsUnsubscribe();
+  votingResultsUnsubscribe = null;
+}
 
-    if (votingUser) {
+if (votingUser) {
       checkExistingVote().then(alreadyVoted => {
         if (alreadyVoted) {
           votingForm.innerHTML = '<p>You have already voted in this match.</p>';
