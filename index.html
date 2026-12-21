@@ -274,6 +274,53 @@ body:has(.player.expanded)::before {
 <div class="match-panel"><div class="match-box"><h3><span class="gold">Upcoming</span> fixtures</h3><div id="publicUpcoming" class="fixture-list"><div class="empty">No upcoming fixtures have been published yet.</div></div></div><div class="match-box"><h3><span class="gold">Latest</span> results</h3><div id="publicResults" class="fixture-list"><div class="empty">Match results will appear here after games are played.</div></div></div></div>
 </div></section>
 
+</div></section>
+
+<section id="match-voting" class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The fans decide</div>
+        <h2>Match <span class="gold">ratings</span></h2>
+      </div>
+      <p>Rate every player's performance and vote for your Player of the Match.</p>
+    </div>
+
+    <div class="hub-panel">
+      <h3><span class="gold">Player of the</span> Match voting</h3>
+
+      <p id="votingStatus">No match voting is currently open.</p>
+
+      <div id="votingMatch"></div>
+      <div id="votingForm"></div>
+      <div id="votingResults"></div>
+
+      <button id="votingLogin" class="btn primary" type="button">
+        Sign in with Google to vote
+      </button>
+
+      <div id="votingMessage" class="toast" role="status"></div>
+    </div>
+
+    <div class="hub-panel" style="margin-top:18px">
+      <h3><span class="gold">Admin</span> voting controls</h3>
+
+      <div id="votingAdmin" hidden>
+        <label for="votingMatchSelect">Select completed match</label>
+        <select id="votingMatchSelect"></select>
+
+        <button id="openVoting" class="btn primary" type="button">
+          Open voting
+        </button>
+
+        <button id="closeVoting" class="btn ghost" type="button">
+          Close voting and publish results
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="teamhub" class="about">
 <div class="wrap">
   <div class="section-head">
@@ -556,6 +603,8 @@ import {
   setDoc,
   addDoc,
   deleteDoc,
+  getDocs,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -624,6 +673,8 @@ import {
   setDoc,
   addDoc,
   deleteDoc,
+  getDocs,
+  getDoc,
   onAuthStateChanged
 };
 
