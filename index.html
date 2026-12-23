@@ -1081,43 +1081,131 @@ document.getElementById('joinForm').addEventListener('submit', async (e) => {
 });
 
 
+
 // Lineup builder and fixture manager.
-const roster=playerCards.map(card=>({name:card.querySelector('h3').textContent.trim(),role:card.querySelector('p').textContent.trim(),shirt:card.querySelector('.shirt').textContent.trim()}));
-const lineupKey='estadio_lineup_v1', fixturesKey='estadio_fixtures_v1';
-const formationEl=document.getElementById('formation');
-const formationSlots={
- '4-3-3':[['LW','ST','RW'],['CM','CM','DM'],['LB','CB','CB','RB'],['GK']],
- '4-4-2':[['ST','ST'],['LM','CM','CM','RM'],['LB','CB','CB','RB'],['GK']],
- '4-2-3-1':[['ST'],['LW','AM','RW'],['DM','DM'],['LB','CB','CB','RB'],['GK']],
- '3-5-2':[['ST','ST'],['LM','CM','AM','CM','RM'],['CB','CB','CB'],['GK']]
+const roster = playerCards.map(card => ({
+  name: card.querySelector('h3').textContent.trim(),
+  role: card.querySelector('p').textContent.trim(),
+  shirt: card.querySelector('.shirt').textContent.trim()
+}));
+
+const lineupKey = 'estadio_lineup_v1', fixturesKey = 'estadio_fixtures_v1';
+const formationEl = document.getElementById('formation');
+
+const formationSlots = {
+  '4-3-3': [['LW','ST','RW'],['CM','CM','DM'],['LB','CB','CB','RB'],['GK']],
+  '4-4-2': [['ST','ST'],['LM','CM','CM','RM'],['LB','CB','CB','RB'],['GK']],
+  '4-2-3-1': [['ST'],['LW','AM','RW'],['DM','DM'],['LB','CB','CB','RB'],['GK']],
+  '3-5-2': [['ST','ST'],['LM','CM','AM','CM','RM'],['CB','CB','CB'],['GK']]
 };
-const rowIds=['lineupAttack','lineupMid','lineupDef','lineupExtra','lineupKeeper'];
-const previouslySavedLineup=JSON.parse(localStorage.getItem(lineupKey)||'{}');
-if(previouslySavedLineup.formation) formationEl.value=previouslySavedLineup.formation;
-function drawLineup(){
-  rowIds.forEach(id=>document.getElementById(id).innerHTML='');
-  const groups=formationSlots[formationEl.value];
-  const saved=JSON.parse(localStorage.getItem(lineupKey)||'{}');
-  groups.forEach((group,idx)=>{
-    const row=document.getElementById(rowIds[Math.min(idx,3)]);
-    group.forEach((position,i)=>{
-      const slot=document.createElement('div');slot.className='lineup-slot';
-      const label=document.createElement('label');label.textContent=position;
-      const select=document.createElement('select');select.dataset.slot=position+'_'+i;
-      select.innerHTML='<option value="">Select player</option>'+roster.map(p=>`<option value="${p.name}">${p.name} (${p.shirt})</option>`).join('');
-      select.value=saved[select.dataset.slot]||'';
-      slot.append(label,select);row.appendChild(slot);
+
+const rowIds = ['lineupAttack','lineupMid','lineupDef','lineupExtra','lineupKeeper'];
+
+let sharedLineup = {};
+
+function drawLineup() {
+  rowIds.forEach(id => document.getElementById(id).innerHTML = '');
+
+  const groups = formationSlots[formationEl.value];
+
+  groups.forEach((group, idx) => {
+    const row = document.getElementById(rowIds[Math.min(idx, 3)]);
+
+    group.forEach((position, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'lineup-slot';
+
+      const label = document.createElement('label');
+      label.textContent = position;
+
+      const select = document.createElement('select');
+      select.dataset.slot = position + '_' + i;
+
+      select.innerHTML =
+        '<option value="">Select player</option>' +
+        roster.map(p =>
+          `<option value="${p.name}">${p.name} (${p.shirt})</option>`
+        ).join('');
+
+      select.value = sharedLineup[select.dataset.slot] || '';
+
+      slot.append(label, select);
+      row.appendChild(slot);
     });
   });
 }
-formationEl.addEventListener('change',drawLineup);
-drawLineup();
-document.getElementById('saveLineup').addEventListener('click',()=>{
-  const data={formation:formationEl.value};
-  document.querySelectorAll('#lineupBoard select').forEach(s=>data[s.dataset.slot]=s.value);
-  localStorage.setItem(lineupKey,JSON.stringify(data));
-  const toast=document.getElementById('lineupToast');toast.textContent='Lineup saved on this device.';toast.classList.add('show');
+
+async function loadSharedLineup() {
+  const firebase = window.estadioFirebase;
+
+  try {
+    const lineupRef = firebase.doc(firebase.db, 'sharedLineups', 'current');
+
+    firebase.onSnapshot(lineupRef, snapshot => {
+      if (snapshot.exists()) {
+        sharedLineup = snapshot.data();
+        if (sharedLineup.formation) {
+          formationEl.value = sharedLineup.formation;
+        }
+      } else {
+        sharedLineup = {};
+      }
+
+      drawLineup();
+    }, error => {
+      console.error('Could not load shared lineup:', error);
+    });
+
+  } catch (error) {
+    console.error('Lineup loading error:', error);
+  }
+}
+
+formationEl.addEventListener('change', drawLineup);
+
+document.getElementById('saveLineup').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin) {
+    alert('Only the ESTADIO FC admin can save the lineup.');
+    return;
+  }
+
+  const firebase = window.estadioFirebase;
+  const button = document.getElementById('saveLineup');
+  const toast = document.getElementById('lineupToast');
+
+  const data = { formation: formationEl.value };
+
+  document.querySelectorAll('#lineupBoard select').forEach(select => {
+    data[select.dataset.slot] = select.value;
+  });
+
+  button.disabled = true;
+
+  try {
+    await firebase.setDoc(
+      firebase.doc(firebase.db, 'sharedLineups', 'current'),
+      data
+    );
+
+    toast.textContent = 'Lineup saved and shared with everyone!';
+    toast.classList.add('show');
+
+  } catch (error) {
+    console.error('Could not save lineup:', error);
+    toast.textContent = 'Could not save lineup. Please try again.';
+    toast.classList.add('show');
+
+  } finally {
+    button.disabled = false;
+  }
 });
+
+if (window.estadioFirebase) {
+  loadSharedLineup();
+} else {
+  window.addEventListener('estadio-firebase-ready', loadSharedLineup, { once: true });
+}
+
 
 let managedFixtures = [];
 
