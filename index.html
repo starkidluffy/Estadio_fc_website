@@ -784,6 +784,73 @@ header {
     height: 250px;
   }
 }
+  /* HOMEPAGE UPGRADE — RECRUITMENT SECTION */
+.join {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 50%,rgba(215,173,80,.13),transparent 55%),
+    linear-gradient(120deg,#211908,#101010 65%);
+}
+
+.join-grid {
+  gap: 55px;
+  align-items: center;
+}
+
+.join h2 {
+  font-size: clamp(42px,6vw,68px);
+  letter-spacing: -2px;
+  margin: 18px 0 24px;
+}
+
+.join-grid > div:first-child p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.form {
+  padding: 30px;
+  border: 1px solid rgba(215,173,80,.4);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+
+.form input,
+.form select,
+.form textarea {
+  border-radius: 4px;
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(215,173,80,.12);
+}
+
+.form button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.notice {
+  line-height: 1.7;
+  padding-top: 5px;
+}
+
+@media(max-width:850px) {
+  .join-grid {
+    gap: 30px;
+  }
+
+  .form {
+    padding: 22px;
+  }
+}
 </style>
 </head>
 <body>
