@@ -725,6 +725,65 @@ header {
     padding: 20px;
   }
 }
+  /* HOMEPAGE UPGRADE — CLUB MEDIA GALLERY */
+.photo-gallery {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  border-radius: 7px;
+  border: 1px solid rgba(215,173,80,.2);
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 30px rgba(0,0,0,.35);
+}
+
+.photo-card img {
+  height: 260px;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.045);
+}
+
+.photo-card figcaption {
+  padding: 14px 16px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media(max-width:750px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .photo-card img {
+    height: 210px;
+  }
+}
+
+@media(max-width:480px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card img {
+    height: 250px;
+  }
+}
 </style>
 </head>
 <body>
