@@ -851,6 +851,56 @@ header {
     padding: 22px;
   }
 }
+  /* HOMEPAGE UPGRADE — PHOTO GALLERY */
+#gallery {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.06),transparent 65%),
+    #090909;
+}
+
+.photo-gallery {
+  gap: 18px;
+}
+
+.photo-card {
+  border: 1px solid rgba(215,173,80,.22);
+  border-radius: 7px;
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+  cursor: pointer;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.photo-card img {
+  height: 260px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.035);
+}
+
+.photo-card figcaption {
+  padding: 14px;
+  color: var(--gold2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media(max-width:600px) {
+  .photo-card img {
+    height: 220px;
+  }
+}
 </style>
 </head>
 <body>
