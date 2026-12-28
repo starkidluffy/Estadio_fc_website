@@ -673,6 +673,58 @@ header {
     padding: 15px;
   }
 }
+  /* HOMEPAGE UPGRADE — MATCH PANELS */
+.matches {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.07),transparent 65%),
+    #090909;
+}
+
+.match-panel {
+  gap: 20px;
+}
+
+.match-box {
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  border: 1px solid rgba(215,173,80,.22);
+  border-radius: 7px;
+  padding: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.match-box h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 16px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fixture-list {
+  display: grid;
+  gap: 12px;
+}
+
+.fixture-list > * {
+  border-radius: 5px;
+}
+
+.match-box .empty {
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 15px 0;
+}
+
+@media(max-width:750px) {
+  .match-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .match-box {
+    padding: 20px;
+  }
+}
 </style>
 </head>
 <body>
