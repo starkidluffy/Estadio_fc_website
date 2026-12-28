@@ -590,6 +590,89 @@ header {
     min-height: 190px;
   }
 }
+  /* HOMEPAGE UPGRADE — PLAYER CARDS */
+.player-grid {
+  gap: 17px;
+}
+
+.player {
+  border-radius: 7px;
+  background: linear-gradient(145deg,#20201d,#101010);
+  padding: 22px;
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.player:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.player-top {
+  min-height: 78px;
+  margin-bottom: 18px;
+}
+
+.player .initial {
+  width: 64px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: #292315;
+  border: 1px solid rgba(215,173,80,.4);
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 900;
+  border-radius: 4px;
+}
+
+.player .player-photo {
+  border-radius: 4px;
+  transition: transform .25s ease;
+}
+
+.player:hover .player-photo {
+  transform: scale(1.04);
+}
+
+.player .shirt {
+  background: rgba(215,173,80,.12);
+  color: var(--gold);
+  border: 1px solid rgba(215,173,80,.3);
+  border-radius: 3px;
+  padding: 5px 9px;
+  font-weight: 900;
+}
+
+.player h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 5px;
+}
+
+.player p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:850px) {
+  .player-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px) {
+  .player-grid {
+    gap: 10px;
+  }
+
+  .player {
+    padding: 15px;
+  }
+}
 </style>
 </head>
 <body>
