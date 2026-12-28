@@ -216,6 +216,118 @@ body:has(.player.expanded)::before {
   background: rgba(255,255,255,0.05);
   border-radius: 10px;
 }
+  
+/* HOMEPAGE UPGRADE — HERO SECTION */
+.hero {
+  min-height: 690px;
+  background:
+    radial-gradient(circle at 78% 45%, rgba(215,173,80,.20), transparent 30%),
+    linear-gradient(120deg, #080808 15%, #17130b 65%, #090909 100%);
+}
+
+.hero-content {
+  max-width: 690px;
+  padding: 105px 0;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 8vw, 100px);
+  line-height: .94;
+  letter-spacing: -5px;
+  margin: 22px 0;
+  text-shadow: 0 5px 25px rgba(0,0,0,.45);
+}
+
+.hero p {
+  max-width: 510px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #d0c9ba;
+}
+
+.hero-stamp {
+  right: 10%;
+  top: 25%;
+  width: 220px;
+  height: 240px;
+  border-width: 2px;
+  background: rgba(10,10,10,.55);
+  box-shadow: 0 0 45px rgba(215,173,80,.12);
+}
+
+.hero-stamp strong {
+  font-size: 45px;
+}
+
+.hero-stamp span {
+  margin-top: 5px;
+}
+
+.hero .btn {
+  min-height: 49px;
+  padding: 14px 23px;
+  border-radius: 3px;
+}
+
+.hero .btn.primary {
+  box-shadow: 0 7px 22px rgba(215,173,80,.16);
+}
+
+.hero .btn.ghost {
+  background: rgba(0,0,0,.25);
+}
+
+@media(max-width:850px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .hero-content {
+    max-width: 620px;
+  }
+
+  .hero-stamp {
+    right: 5%;
+    top: auto;
+    bottom: 35px;
+  }
+}
+
+@media(max-width:560px) {
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-content {
+    padding: 65px 0 125px;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 13vw, 65px);
+    letter-spacing: -3px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-stamp {
+    width: 90px;
+    height: 100px;
+    bottom: 15px;
+    right: 5%;
+  }
+
+  .hero-stamp strong {
+    font-size: 19px;
+  }
+
+  .hero-stamp span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
 </style>
 </head>
 <body>
