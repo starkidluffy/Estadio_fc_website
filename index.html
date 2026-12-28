@@ -328,6 +328,93 @@ body:has(.player.expanded)::before {
   }
 }
 
+  
+/* HOMEPAGE UPGRADE — NAVIGATION */
+header {
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid rgba(215,173,80,.25);
+  box-shadow: 0 5px 25px rgba(0,0,0,.3);
+}
+
+.nav {
+  height: 82px;
+}
+
+.brand {
+  gap: 14px;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+}
+
+.crest {
+  width: 48px;
+  height: 53px;
+  box-shadow: 0 0 15px rgba(215,173,80,.12);
+}
+
+.links {
+  gap: 19px;
+  font-size: 11px;
+}
+
+.links a {
+  position: relative;
+  padding: 10px 0;
+  transition: color .25s ease;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+
+.links a:hover::after {
+  width: 100%;
+}
+
+.menu {
+  border-radius: 4px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+@media(max-width:850px) {
+  .links {
+    top: 82px;
+    padding: 24px 5%;
+    gap: 16px;
+  }
+
+  .links a {
+    font-size: 12px;
+  }
+}
+
+@media(max-width:560px) {
+  .nav {
+    height: 72px;
+  }
+
+  .links {
+    top: 72px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .crest {
+    width: 42px;
+    height: 46px;
+  }
+}
 </style>
 </head>
 <body>
