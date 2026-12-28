@@ -540,6 +540,56 @@ header {
     max-width: none;
   }
 }
+  /* HOMEPAGE UPGRADE — CLUB IDENTITY CARDS */
+#values .card {
+  min-height: 230px;
+  padding: 30px;
+  border-radius: 7px;
+  background: linear-gradient(145deg,#1c1b17,#101010);
+  transition: transform .25s ease, border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+#values .card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+#values .card:before {
+  width: 55px;
+  height: 3px;
+  transition: width .25s ease;
+}
+
+#values .card:hover:before {
+  width: 100%;
+}
+
+#values .card .number {
+  font-size: 43px;
+  letter-spacing: -2px;
+}
+
+#values .card h3 {
+  font-size: 16px;
+  margin-top: 20px;
+  letter-spacing: 1.2px;
+}
+
+#values .card p {
+  line-height: 1.8;
+}
+
+@media(max-width:750px) {
+  #values .cards-3 {
+    grid-template-columns: 1fr;
+  }
+
+  #values .card {
+    min-height: 190px;
+  }
+}
 </style>
 </head>
 <body>
