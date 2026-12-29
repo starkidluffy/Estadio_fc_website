@@ -1706,19 +1706,28 @@ if (photoPath) {
 `;
     card.appendChild(profile);
 
-card.addEventListener('click', e => {
-  if (e.target.closest('input,button')) return;
 
+card.addEventListener('click', e => {
+  // Ignore clicks inside the profile or on its controls.
+  if (e.target.closest('.player-profile')) return;
+
+  // Don't restart the animation if this card is already open.
+  if (card.classList.contains('expanded')) return;
+
+  // Close any other open player card.
   document.querySelectorAll('.player.expanded').forEach(openCard => {
     openCard.classList.remove('expanded');
   });
 
+  // Open this player.
   card.classList.add('expanded');
 });
 
-profile.querySelector('[data-close-profile]').addEventListener('click', () => {
+profile.querySelector('[data-close-profile]').addEventListener('click', e => {
+  e.stopPropagation();
   card.classList.remove('expanded');
 });
+
 
    const inputs = profile.querySelectorAll('input[data-stat]');
   const saveButton = profile.querySelector('[data-save-stats]');
