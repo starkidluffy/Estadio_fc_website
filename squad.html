@@ -294,7 +294,6 @@ body:has(.player.expanded)::before {
   </div>
 </footer>
 
-<script>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -400,6 +399,7 @@ window.dispatchEvent(new Event("estadio-firebase-ready"));
 
 console.log("ESTADIO FC Squad Firebase connected.");
 </script>
+<script>
 const players = [...document.querySelectorAll('.player')];
 const search = document.getElementById('playerSearch');
 const filter = document.getElementById('roleFilter');
