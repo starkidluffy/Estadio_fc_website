@@ -85,6 +85,124 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
   .brand{font-size:13px}
 }
 @media(max-width:360px){.player-grid{grid-template-columns:1fr}}
+  /* Player profile popup */
+.player {
+  cursor: pointer;
+}
+
+.player.expanded {
+  transform: none;
+  border-color: var(--gold);
+  position: relative;
+  z-index: 1001;
+}
+
+.player-profile {
+  display: none;
+}
+
+.player.expanded .player-profile {
+  display: block;
+  position: fixed;
+  z-index: 1002;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #151515;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.8);
+  cursor: default;
+}
+
+body:has(.player.expanded)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 1000;
+}
+
+.player-profile h3 {
+  color: var(--gold);
+  margin: 0;
+}
+
+.player-profile h4 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.player-profile p {
+  font-size: 13px;
+  color: var(--white);
+  margin: 10px 0;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.stat-row label,
+.rating-admin label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.player-profile input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  background: #090909;
+  border: 1px solid var(--line);
+  color: white;
+  border-radius: 4px;
+}
+
+.rating-section {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.rating-admin {
+  margin-top: 18px;
+}
+
+.mini-btn {
+  background: var(--gold);
+  color: #090909;
+  border: 0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.mini-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media(max-width:480px) {
+  .player.expanded .player-profile {
+    padding: 18px;
+  }
+  .stat-row {
+    gap: 6px;
+  }
+}
 </style>
 </head>
 <body>
@@ -163,26 +281,109 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </footer>
 
 <script>
-const players=[...document.querySelectorAll('.player')];
-const search=document.getElementById('playerSearch');
-const filter=document.getElementById('roleFilter');
+const players = [...document.querySelectorAll('.player')];
+const search = document.getElementById('playerSearch');
+const filter = document.getElementById('roleFilter');
+const noPlayers = document.getElementById('noPlayers');
 
-function filterPlayers(){
-  const q=search.value.toLowerCase().trim();
-  const f=filter.value;
-  let shown=0;
+function filterPlayers() {
+  const q = search.value.toLowerCase().trim();
+  const f = filter.value;
+  let shown = 0;
 
-  players.forEach(p=>{
-    const ok=p.dataset.name.includes(q) &&
-      (f==='all' || p.dataset.group===f);
-    p.style.display=ok?'block':'none';
-    if(ok) shown++;
+  players.forEach(p => {
+    const ok = p.dataset.name.includes(q) &&
+      (f === 'all' || p.dataset.group === f);
+
+    p.style.display = ok ? 'block' : 'none';
+    if (ok) shown++;
   });
 
-  document.getElementById('noPlayers').style.display=shown?'none':'block';
+  noPlayers.style.display = shown ? 'none' : 'block';
 }
-search.addEventListener('input',filterPlayers);
-filter.addEventListener('change',filterPlayers);
+
+search.addEventListener('input', filterPlayers);
+filter.addEventListener('change', filterPlayers);
+
+// Player profile content
+players.forEach(card => {
+  const playerName = card.querySelector('h3').textContent.trim();
+  const profile = document.createElement('div');
+
+  profile.className = 'player-profile';
+
+  profile.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>${playerName} — PLAYER PROFILE</h3>
+      <button type="button" class="mini-btn" data-close-profile>
+        ✕ Close
+      </button>
+    </div>
+
+    <div class="stat-row">
+      <label>Appearances
+        <input type="number" min="0" value="0" data-stat="apps" disabled>
+      </label>
+      <label>Goals
+        <input type="number" min="0" value="0" data-stat="goals" disabled>
+      </label>
+      <label>Assists
+        <input type="number" min="0" value="0" data-stat="assists" disabled>
+      </label>
+    </div>
+
+    <div class="rating-section">
+      <h4>Performance Ratings</h4>
+      <p>Average rating: <strong data-rating-average>—</strong>/10</p>
+      <p>Latest match: <strong data-rating-latest>—</strong>/10</p>
+
+      <div class="rating-admin" hidden>
+        <label>
+          Match rating (0–10)
+          <input type="number" min="0" max="10" step="0.1"
+                 data-match-rating placeholder="e.g. 8.5">
+        </label>
+        <button type="button" class="mini-btn" data-save-rating>
+          Save match rating
+        </button>
+      </div>
+
+      <div data-rating-history>
+        <p>No match ratings yet.</p>
+      </div>
+    </div>
+
+    <button class="mini-btn" type="button" data-save-stats hidden>
+      Save player stats
+    </button>
+  `;
+
+  card.appendChild(profile);
+
+  card.addEventListener('click', e => {
+    if (e.target.closest('.player-profile')) return;
+
+    document.querySelectorAll('.player.expanded').forEach(openCard => {
+      openCard.classList.remove('expanded');
+    });
+
+    card.classList.add('expanded');
+  });
+
+  profile.querySelector('[data-close-profile]').addEventListener('click', e => {
+    e.stopPropagation();
+    card.classList.remove('expanded');
+  });
+});
+
+// Close profile using Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.player.expanded').forEach(card => {
+      card.classList.remove('expanded');
+    });
+  }
+});
 </script>
 </body>
 </html>
