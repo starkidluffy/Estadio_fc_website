@@ -223,6 +223,20 @@ body:has(.player.expanded)::before {
     <div class="eyebrow">THE PEOPLE BEHIND THE BADGE</div>
     <h1>Meet the <span class="gold">squad.</span></h1>
     <p>Meet the ESTADIO FC players. One team, one family, united by the desire to strive to be the best.</p>
+    <div id="squadAdmin" style="margin-top:25px;">
+  <button id="squadLogin" class="back" type="button">
+    ADMIN GOOGLE SIGN IN
+  </button>
+
+  <span id="squadAdminStatus"
+        style="color:var(--muted);font-size:12px;margin-left:10px;">
+    Public view
+  </span>
+
+  <button id="squadLogout" class="back" type="button" hidden>
+    SIGN OUT
+  </button>
+</div>
   </div>
 </section>
 
@@ -281,6 +295,111 @@ body:has(.player.expanded)::before {
 </footer>
 
 <script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCvFVlhcAv6c6HP2Lrq619GLmgu8I5ij0",
+  authDomain: "estadio-fc.firebaseapp.com",
+  projectId: "estadio-fc",
+  storageBucket: "estadio-fc.firebasestorage.app",
+  messagingSenderId: "89043125423",
+  appId: "1:89043125423:web:bd65d15a16128c8fb2c05a",
+  measurementId: "G-N0CEFQYTQ9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const adminEmail = "kidluffy723@gmail.com";
+
+const loginBtn = document.getElementById("squadLogin");
+const logoutBtn = document.getElementById("squadLogout");
+const status = document.getElementById("squadAdminStatus");
+
+loginBtn.addEventListener("click", async () => {
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    alert("Sign-in failed: " + error.message);
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert("Sign-out failed: " + error.message);
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  const isAdmin = !!user &&
+    user.email === adminEmail &&
+    user.emailVerified === true;
+
+  loginBtn.hidden = isAdmin;
+  logoutBtn.hidden = !user;
+
+  if (isAdmin) {
+    status.textContent = "Admin mode: " + user.email;
+    status.style.color = "#d7ad50";
+  } else if (user) {
+    status.textContent = "Signed in: read-only access";
+    status.style.color = "#aaa397";
+  } else {
+    status.textContent = "Public view";
+    status.style.color = "#aaa397";
+  }
+
+  document.querySelectorAll(".rating-admin").forEach(el => {
+    el.hidden = !isAdmin;
+  });
+
+  document.querySelectorAll("[data-save-stats]").forEach(el => {
+    el.hidden = !isAdmin;
+  });
+document.querySelectorAll("[data-stat]").forEach(el => {
+  el.disabled = !isAdmin;
+});
+  
+  window.estadioIsAdmin = isAdmin;
+});
+
+window.estadioFirebase = {
+  auth,
+  db,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  addDoc,
+  onAuthStateChanged
+};
+
+window.dispatchEvent(new Event("estadio-firebase-ready"));
+
+console.log("ESTADIO FC Squad Firebase connected.");
+</script>
 const players = [...document.querySelectorAll('.player')];
 const search = document.getElementById('playerSearch');
 const filter = document.getElementById('roleFilter');
@@ -384,6 +503,161 @@ document.addEventListener('keydown', e => {
     });
   }
 });
+  // ESTADIO FC — Shared Firebase player statistics and ratings
+function startSquadData() {
+  const fb = window.estadioFirebase;
+  if (!fb || window.squadDataStarted) return;
+
+  window.squadDataStarted = true;
+
+  const { db, collection, doc, onSnapshot, setDoc, addDoc } = fb;
+
+  const cards = [...document.querySelectorAll('.player')];
+
+  function playerId(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, '-');
+  }
+
+  // Load shared player statistics
+  onSnapshot(collection(db, 'playerStats'), snapshot => {
+    snapshot.forEach(item => {
+      const data = item.data();
+      const card = cards.find(c => c.dataset.name === playerId(data.playerName || ''));
+
+      if (!card) return;
+
+      const profile = card.querySelector('.player-profile');
+
+      ['apps', 'goals', 'assists'].forEach(stat => {
+        const input = profile.querySelector(`[data-stat="${stat}"]`);
+        if (input && data[stat] !== undefined) {
+          input.value = data[stat];
+        }
+      });
+    });
+  }, error => {
+    console.error('Player statistics error:', error);
+  });
+
+  // Load shared match ratings
+  onSnapshot(collection(db, 'matchRatings'), snapshot => {
+    const ratings = {};
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const key = playerId(data.playerName || '');
+
+      if (!ratings[key]) ratings[key] = [];
+
+      ratings[key].push({
+        rating: Number(data.rating),
+        createdAt: Number(data.createdAt || 0)
+      });
+    });
+
+    cards.forEach(card => {
+      const key = card.dataset.name;
+      const profile = card.querySelector('.player-profile');
+      const playerRatings = (ratings[key] || [])
+        .filter(r => Number.isFinite(r.rating))
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      const averageEl = profile.querySelector('[data-rating-average]');
+      const latestEl = profile.querySelector('[data-rating-latest]');
+      const historyEl = profile.querySelector('[data-rating-history]');
+
+      if (!playerRatings.length) {
+        averageEl.textContent = '—';
+        latestEl.textContent = '—';
+        historyEl.textContent = 'No match ratings yet.';
+        return;
+      }
+
+      const average = playerRatings.reduce((sum, r) => sum + r.rating, 0) /
+        playerRatings.length;
+
+      averageEl.textContent = average.toFixed(1);
+      latestEl.textContent = playerRatings[0].rating.toFixed(1);
+
+      historyEl.replaceChildren();
+
+      const heading = document.createElement('h4');
+      heading.textContent = 'Recent match ratings';
+      historyEl.appendChild(heading);
+
+      playerRatings.slice(0, 5).forEach(r => {
+        const line = document.createElement('p');
+        const date = r.createdAt
+          ? new Date(r.createdAt).toLocaleDateString()
+          : 'Date unavailable';
+
+        line.textContent = `${r.rating.toFixed(1)}/10 — ${date}`;
+        historyEl.appendChild(line);
+      });
+    });
+  }, error => {
+    console.error('Match ratings error:', error);
+  });
+
+  // Admin save controls
+  cards.forEach(card => {
+    const name = card.dataset.name;
+    const profile = card.querySelector('.player-profile');
+
+    profile.querySelector('[data-save-stats]').addEventListener('click', async () => {
+      if (!window.estadioIsAdmin) return;
+
+      const values = {};
+
+      ['apps', 'goals', 'assists'].forEach(stat => {
+        const input = profile.querySelector(`[data-stat="${stat}"]`);
+        values[stat] = Math.max(0, Math.floor(Number(input.value) || 0));
+      });
+
+      try {
+        await setDoc(doc(db, 'playerStats', playerId(name)), {
+          playerName: name,
+          ...values
+        });
+
+        alert(`${name}'s statistics saved.`);
+      } catch (error) {
+        alert('Could not save statistics: ' + error.message);
+      }
+    });
+
+    profile.querySelector('[data-save-rating]').addEventListener('click', async () => {
+      if (!window.estadioIsAdmin) return;
+
+      const input = profile.querySelector('[data-match-rating]');
+      const rating = Number(input.value);
+
+      if (!Number.isFinite(rating) || rating < 0 || rating > 10) {
+        alert('Enter a rating between 0 and 10.');
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, 'matchRatings'), {
+          playerName: name,
+          rating,
+          createdAt: Date.now()
+        });
+
+        input.value = '';
+        alert(`${name}'s match rating saved.`);
+      } catch (error) {
+        alert('Could not save rating: ' + error.message);
+      }
+    });
+  });
+}
+
+window.addEventListener('estadio-firebase-ready', startSquadData);
+
+if (window.estadioFirebase) {
+  startSquadData();
+}
 </script>
 </body>
 </html>
