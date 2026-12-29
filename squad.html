@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTADIO FC | The Squad</title>
+<meta name="description" content="Meet the ESTADIO FC football squad in Chokaa, Kenya.">
+<style>
+:root {
+  --gold:#d7ad50;
+  --gold2:#e6c36e;
+  --bg:#090909;
+  --panel:#171715;
+  --line:rgba(215,173,80,.25);
+  --muted:#aaa397;
+  --white:#f5f1e8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.topline{height:4px;background:var(--gold)}
+header{
+  background:#0c0c0c;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:10;
+}
+.nav{
+  width:min(1120px,92%);margin:auto;min-height:76px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.brand{font-weight:900;letter-spacing:2px}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.crest{
+  display:inline-grid;place-items:center;width:42px;height:42px;
+  border:1px solid var(--gold);color:var(--gold);margin-right:9px;
+}
+.back{
+  color:var(--gold);border:1px solid var(--gold);
+  padding:10px 16px;font-size:12px;font-weight:bold;
+}
+.wrap{width:min(1120px,92%);margin:auto}
+.hero{padding:65px 0 45px;background:linear-gradient(120deg,#211908,#090909 70%)}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(38px,7vw,65px);margin:12px 0;text-transform:uppercase}
+.gold{color:var(--gold)}
+.hero p{color:var(--muted);max-width:600px;line-height:1.7}
+section{padding:45px 0}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:30px;text-transform:uppercase;margin:8px 0}
+.section-head p{color:var(--muted)}
+.squad-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.squad-tools input,.squad-tools select{
+  background:#101010;border:1px solid #59451f;color:white;
+  padding:13px;width:100%;max-width:280px;
+}
+.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.player{
+  background:linear-gradient(145deg,#20201d,#101010);
+  border:1px solid var(--line);border-radius:7px;
+  padding:22px;min-height:150px;
+  transition:.25s;
+}
+.player:hover{border-color:var(--gold);transform:translateY(-4px)}
+.player-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;min-height:78px}
+.initial,.player-photo{
+  width:64px;height:76px;border:1px solid var(--gold);
+  object-fit:cover;border-radius:4px;
+}
+.initial{display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:24px}
+.shirt{color:var(--gold);font-size:18px;font-weight:900}
+.player h3{margin:0;text-transform:uppercase;font-size:16px}
+.player p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.player-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){
+  .player-grid{gap:10px}
+  .player{padding:15px}
+  .nav{min-height:65px}
+  .brand{font-size:13px}
+}
+@media(max-width:360px){.player-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <span class="crest">EFC</span>ESTADIO FC
+      <small>CHOKAA • FOOTBALL CLUB</small>
+    </a>
+    <a class="back" href="index.html">← BACK HOME</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">THE PEOPLE BEHIND THE BADGE</div>
+    <h1>Meet the <span class="gold">squad.</span></h1>
+    <p>Meet the ESTADIO FC players. One team, one family, united by the desire to strive to be the best.</p>
+  </div>
+</section>
+
+<section>
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">OUR PLAYERS</div>
+    <h2>First team <span class="gold">squad</span></h2>
+    <p>Our registered players, shirt numbers and playing positions.</p>
+  </div>
+
+  <div class="squad-tools">
+    <input id="playerSearch" type="search" placeholder="Search player name..." aria-label="Search players">
+    <select id="roleFilter" aria-label="Filter players">
+      <option value="all">All squad members</option>
+      <option value="leadership">Leadership</option>
+      <option value="squad">Squad</option>
+    </select>
+  </div>
+
+  <div class="player-grid" id="playerGrid">
+    <div class="player" data-name="jeff" data-group="squad"><div class="player-top"><div class="initial">J</div><span class="shirt">#4</span></div><h3>Jeff</h3><p>Defender</p></div>
+    <div class="player" data-name="curtis" data-group="squad"><div class="player-top"><div class="initial">C</div><span class="shirt">#66</span></div><h3>Curtis</h3><p>Defender</p></div>
+    <div class="player" data-name="osteen" data-group="squad"><div class="player-top"><div class="initial">O</div><span class="shirt">#10</span></div><h3>Osteen</h3><p>Winger</p></div>
+    <div class="player" data-name="njoro" data-group="squad"><div class="player-top"><div class="initial">N</div><span class="shirt">#30</span></div><h3>Njoro</h3><p>Forward</p></div>
+    <div class="player" data-name="teddy" data-group="squad"><div class="player-top"><div class="initial">T</div><span class="shirt">#22</span></div><h3>Teddy</h3><p>Defender</p></div>
+    <div class="player" data-name="ezra" data-group="squad"><div class="player-top"><div class="initial">E</div><span class="shirt">#6</span></div><h3>Ezra</h3><p>Defensive midfielder</p></div>
+    <div class="player" data-name="kid" data-group="squad"><div class="player-top"><div class="initial">K</div><span class="shirt">#80</span></div><h3>Kid</h3><p>Attacking midfielder</p></div>
+    <div class="player" data-name="sam" data-group="squad"><div class="player-top"><div class="initial">S</div><span class="shirt">#01</span></div><h3>Sam</h3><p>Goalkeeper</p></div>
+    <div class="player" data-name="rooney" data-group="squad"><div class="player-top"><div class="initial">R</div><span class="shirt">#37</span></div><h3>Rooney</h3><p>Defender</p></div>
+    <div class="player" data-name="steve" data-group="squad"><div class="player-top"><div class="initial">S</div><span class="shirt">#26</span></div><h3>Steve</h3><p>Defender</p></div>
+    <div class="player" data-name="simon" data-group="squad"><div class="player-top"><div class="initial">S</div><span class="shirt">#14</span></div><h3>Simon</h3><p>Forward</p></div>
+    <div class="player" data-name="bori" data-group="squad"><div class="player-top"><div class="initial">B</div><span class="shirt">#8</span></div><h3>Bori</h3><p>Central midfielder</p></div>
+    <div class="player" data-name="josee" data-group="squad"><div class="player-top"><div class="initial">J</div><span class="shirt">#13</span></div><h3>Josee</h3><p>Winger</p></div>
+    <div class="player" data-name="dasure" data-group="squad"><div class="player-top"><div class="initial">D</div><span class="shirt">#17</span></div><h3>Dasure</h3><p>Forward</p></div>
+    <div class="player" data-name="marcel" data-group="squad"><div class="player-top"><div class="initial">M</div><span class="shirt">#7</span></div><h3>Marcel</h3><p>Full-back</p></div>
+    <div class="player" data-name="sala" data-group="squad"><div class="player-top"><div class="initial">S</div><span class="shirt">#11</span></div><h3>Sala</h3><p>Winger</p></div>
+    <div class="player" data-name="ericko" data-group="squad"><div class="player-top"><div class="initial">E</div><span class="shirt">#34</span></div><h3>Ericko</h3><p>Striker</p></div>
+    <div class="player" data-name="jack" data-group="squad"><div class="player-top"><div class="initial">J</div><span class="shirt">#19</span></div><h3>Jack</h3><p>Striker</p></div>
+    <div class="player" data-name="ben" data-group="squad"><div class="player-top"><div class="initial">B</div><span class="shirt">#44</span></div><h3>Ben</h3><p>Defender</p></div>
+    <div class="player" data-name="wayne" data-group="squad"><div class="player-top"><div class="initial">W</div><span class="shirt">#20</span></div><h3>Wayne</h3><p>Forward</p></div>
+    <div class="player" data-name="abel" data-group="squad"><div class="player-top"><div class="initial">A</div><span class="shirt">#35</span></div><h3>Abel</h3><p>Central midfielder</p></div>
+  </div>
+
+  <p id="noPlayers" class="empty" style="display:none">No players match that search.</p>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <strong>ESTADIO FC</strong>
+    <span>To strive to be the best.</span>
+    <span>Chokaa • Training at MOP</span>
+  </div>
+</footer>
+
+<script>
+const players=[...document.querySelectorAll('.player')];
+const search=document.getElementById('playerSearch');
+const filter=document.getElementById('roleFilter');
+
+function filterPlayers(){
+  const q=search.value.toLowerCase().trim();
+  const f=filter.value;
+  let shown=0;
+
+  players.forEach(p=>{
+    const ok=p.dataset.name.includes(q) &&
+      (f==='all' || p.dataset.group===f);
+    p.style.display=ok?'block':'none';
+    if(ok) shown++;
+  });
+
+  document.getElementById('noPlayers').style.display=shown?'none':'block';
+}
+search.addEventListener('input',filterPlayers);
+filter.addEventListener('change',filterPlayers);
+</script>
+</body>
+</html>
