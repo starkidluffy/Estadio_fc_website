@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ESTADIO FC | Football Club in Chokaa, Kenya</title>
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+  <meta name="google-site-verification" content="-eO9XblSmHjYoPxmcpWpY7eRX4SLek55_QVEQymJCAk" />
+<meta name="description"
+content="Welcome to ESTADIO FC, Chokaa. Discover our football team, players, fixtures, match results, club news and official black-and-gold jerseys.">
+
+<meta name="keywords"
+content="ESTADIO FC, ESTADIO Football Club, Chokaa football, football club Kenya, ESTADIO players">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://estadio-fc.onrender.com/">
+
+<meta property="og:title" content="ESTADIO FC | To Strive to Be the Best">
+<meta property="og:description" content="The home of ESTADIO FC, Chokaa. Meet our players and follow our football journey.">
+<meta property="og:url" content="https://estadio-fc.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://estadio-fc.onrender.com/estadio-fc-badge.webp">
+<meta property="og:image:alt" content="Official ESTADIO FC badge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ESTADIO FC | To Strive to Be the Best">
+<meta name="twitter:description" content="The home of ESTADIO FC, Chokaa. Meet our players and follow our football journey.">
+<meta name="twitter:image" content="https://estadio-fc.onrender.com/estadio-fc-badge.webp">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+
+<style>
+:root{--bg:#090909;
+      --panel:#141414;
+      --panel2:#1b1b1b;
+      --gold:#d7ad50;
+      --gold2:#f2d58a;
+      --white:#f7f5ef;
+      --muted:#aaa69c;
+      --line:#302a1d;
+      --green:#8ba88b}
+*{box-sizing:border-box}
+  html{scroll-behavior:smooth;
+       scroll-padding-top:86px}
+  body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.topline{height:4px;background:linear-gradient(90deg,#7c5a1c,var(--gold2),#7c5a1c)}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.crest{width:43px;height:48px;border:2px solid var(--gold);clip-path:polygon(8% 0,92% 0,100% 72%,50% 100%,0 72%);display:grid;place-items:center;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:0;background:#17130b}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}.links{display:flex;align-items:center;gap:23px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.links a{color:#d4d0c7}.links a:hover{color:var(--gold)}.menu{display:none;background:none;color:var(--gold);border:1px solid var(--line);padding:8px 12px}
+.hero{min-height:640px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,#493819 0%,#211a0d 20%,#10100e 48%,#090909 75%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909 4%,rgba(9,9,9,.92) 40%,rgba(9,9,9,.18)),repeating-linear-gradient(115deg,transparent 0 80px,rgba(215,173,80,.06) 81px 83px);pointer-events:none}.hero:after{content:"ESTADIO";position:absolute;right:-30px;bottom:-80px;font-size:clamp(100px,22vw,280px);font-weight:1000;letter-spacing:-12px;color:rgba(215,173,80,.055);white-space:nowrap}.hero-content{position:relative;z-index:1;max-width:720px;padding:90px 0}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,94px);line-height:.96;letter-spacing:-4px;margin:18px 0 22px;text-transform:uppercase}.hero h1 span{color:var(--gold)}.hero p{max-width:540px;color:#c8c2b5;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid var(--gold);font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:.2s}.btn.primary{background:var(--gold);color:#100e09}.btn:hover{transform:translateY(-2px);background:var(--gold2);color:#100e09}.btn.ghost{color:var(--gold)}.hero-stamp{position:absolute;right:9%;top:24%;width:190px;height:210px;border:2px solid rgba(215,173,80,.65);clip-path:polygon(8% 0,92% 0,100% 72%,50% 100%,0 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);transform:rotate(7deg);background:rgba(10,10,10,.22)}.hero-stamp strong{font-size:38px;letter-spacing:3px}.hero-stamp span{font-size:9px;letter-spacing:3px}
+/* HOMEPAGE UPGRADE — ANIMATED TICKER */
+.ticker {
+  background: linear-gradient(90deg, #b88a32, var(--gold2), #b88a32);
+  color: #100e09;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-bottom: 1px solid rgba(0,0,0,.25);
+}
+
+.ticker div {
+  display: inline-block;
+  width: max-content;
+  padding-left: 100%;
+  word-spacing: 20px;
+  animation: estadioTicker 22s linear infinite;
+}
+
+.ticker:hover div {
+  animation-play-state: paused;
+}
+
+@keyframes estadioTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker div {
+    animation: none;
+    padding-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
+  
+section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}.section-head h2{font-size:clamp(32px,5vw,54px);line-height:1;margin:8px 0 0;text-transform:uppercase;letter-spacing:-2px}.section-head p{max-width:420px;color:var(--muted);margin:0}.gold{color:var(--gold)}.grid{display:grid;gap:16px}.cards-3{grid-template-columns:repeat(3,1fr)}.card{background:var(--panel);border:1px solid var(--line);padding:25px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:0;width:42px;height:3px;background:var(--gold)}.card .number{font-size:38px;font-weight:1000;color:var(--gold);line-height:1}.card h3{margin:14px 0 7px;text-transform:uppercase;font-size:17px;letter-spacing:1px}.card p{color:var(--muted);font-size:14px;margin:0}
+.about{background:#10100e}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-art{min-height:390px;border:1px solid var(--line);background:linear-gradient(145deg,#30240f,#111 58%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.about-art:before{content:"E";font-size:300px;font-weight:1000;color:rgba(215,173,80,.12);line-height:1}.about-art:after{content:"TO STRIVE TO BE THE BEST";position:absolute;bottom:22px;letter-spacing:4px;font-size:10px;color:var(--gold)}.about-copy h2{font-size:clamp(34px,5vw,56px);line-height:1.02;text-transform:uppercase;margin:12px 0 18px}.about-copy p{color:var(--muted)}
+.squad-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.squad-tools input,.squad-tools select,.form input,.form select,.form textarea{background:#101010;border:1px solid #403722;color:var(--white);padding:12px;width:100%;outline:none}.squad-tools input{max-width:280px}.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.player{background:linear-gradient(150deg,#1b1b1b,#101010);border:1px solid var(--line);padding:20px;min-height:150px;position:relative}.player-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.player .player-photo {
+  width: 64px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  display: block;
+}
+.player .initial{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:900}.shirt{color:var(--gold);font-weight:1000;font-size:18px;letter-spacing:1px}.player h3{margin:0;text-transform:uppercase;font-size:16px}.player p{margin:3px 0 0;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid #665126;color:var(--gold);font-size:9px;padding:3px 7px;text-transform:uppercase;letter-spacing:1px;margin-top:10px}
+.matches{background:#10100e}.match-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}.match-box{border:1px solid var(--line);background:var(--panel);padding:25px}.match-box h3{margin:0 0 15px;text-transform:uppercase}.empty{border:1px dashed #665126;padding:22px;text-align:center;color:var(--muted);font-size:13px}.rules-grid{grid-template-columns:repeat(2,1fr)}.rule{display:flex;gap:15px;background:var(--panel);border:1px solid var(--line);padding:18px}.rule b{color:var(--gold);font-size:18px}.rule strong{display:block;text-transform:uppercase;font-size:13px}.rule span{color:var(--muted);font-size:13px}
+.join{background:linear-gradient(120deg,#241b0b,#111 60%)}.join-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}.join h2{font-size:clamp(38px,5vw,60px);line-height:.98;text-transform:uppercase;margin:10px 0}.join p{color:#c1b9a8}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#111;padding:24px;border:1px solid #59451f}.form label{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px}.form .full{grid-column:1/-1}.form textarea{min-height:95px;resize:vertical}.form button{grid-column:1/-1}.notice{font-size:11px;color:var(--muted);grid-column:1/-1}.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}.gallery-tile{min-height:190px;background:linear-gradient(135deg,#3b2b0e,#17130b 55%,#0d0d0d);border:1px solid var(--line);display:flex;align-items:end;padding:18px;position:relative;overflow:hidden}.gallery-tile:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(215,173,80,.06) 25px 27px)}.gallery-tile strong{position:relative;text-transform:uppercase;letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:var(--gold);letter-spacing:2px}.toast{display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);color:var(--gold);font-size:13px}.toast.show{display:block}
+@media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#0c0c0c;padding:20px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-stamp{right:4%;width:130px;height:145px;opacity:.65}.hero-stamp strong{font-size:25px}.about-grid,.join-grid{grid-template-columns:1fr}.player-grid{grid-template-columns:repeat(2,1fr)}.cards-3{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile:first-child{grid-column:1/-1}}
+@media(max-width:560px){.hero{min-height:570px}.hero-content{padding:70px 0}.hero h1{letter-spacing:-2px}.hero-stamp{top:auto;bottom:22px;right:5%;width:95px;height:105px}.hero-stamp strong{font-size:19px}.section-head{display:block}.section-head p{margin-top:14px}.match-panel,.rules-grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}.form .full,.form button,.notice{grid-column:auto}.gallery-grid{grid-template-columns:1fr}.gallery-tile:first-child{grid-column:auto}section{padding:65px 0}}
+
+/* Real ESTADIO FC photos and jersey shop */
+.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.photo-card img{display:block;width:100%;height:250px;object-fit:cover;transition:transform .35s}
+.photo-card:hover img{transform:scale(1.035)}
+.photo-card figcaption{padding:10px 13px;color:var(--muted);font-size:.9rem}
+.shop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:28px;align-items:center}
+.shop-photo{width:100%;max-height:560px;object-fit:contain;background:#111;border:1px solid var(--line);border-radius:16px}
+.shop-panel{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.shop-price{font-size:1.35rem;font-weight:900;color:var(--gold2);margin:12px 0}
+@media(max-width:760px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:190px}.shop-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.photo-gallery{grid-template-columns:1fr}}
+
+
+/* ESTADIO team hub */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hub-panel{background:var(--panel);border:1px solid var(--line);padding:22px}
+.hub-panel h3{margin:0 0 14px;text-transform:uppercase;letter-spacing:1px}
+.hub-panel input,.hub-panel select,.hub-panel textarea{background:#101010;border:1px solid #403722;color:var(--white);padding:10px;width:100%;min-width:0}
+.hub-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hub-form .full{grid-column:1/-1}
+.hub-form label{display:block;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.hub-form button{grid-column:1/-1}
+.lineup-board{background:linear-gradient(180deg,#1c3825,#102519);border:2px solid #416346;border-radius:12px;padding:18px;display:grid;gap:14px;min-height:390px}
+.lineup-row{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.lineup-slot{display:grid;gap:5px;text-align:center;min-width:105px;max-width:145px;flex:1}
+.lineup-slot label{font-size:10px;color:#f4e5b9;text-transform:uppercase;letter-spacing:1px}
+.lineup-slot select{background:#101010;color:white;border:1px solid #b99b57;padding:7px;width:100%;font-size:11px}
+.fixture-list{display:grid;gap:9px;margin-top:14px}
+.fixture-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#101010}
+.fixture-item small{display:block;color:var(--muted)}
+.fixture-item button,.mini-btn{background:transparent;color:var(--gold);border:1px solid #665126;padding:6px 9px;cursor:pointer;font-size:11px}
+.player-profile {
+  display: none;
+}
+
+.player.expanded .player-profile {
+  display: block;
+  position: fixed;
+  z-index: 1001;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #151515;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.8);
+}
+
+body:has(.player.expanded)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 1000;
+}
+.player-profile .stat-row{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.player-profile input{width:55px;background:#101010;border:1px solid #554522;color:white;padding:5px}
+.player-profile button{margin-top:8px}
+@media(max-width:760px){.hub-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.hub-form{grid-template-columns:1fr}.hub-form .full,.hub-form button{grid-column:auto}.fixture-item{align-items:flex-start;flex-direction:column}}
+.about-art.badge-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-art.badge-art img {
+  width: 280px !important;
+  height: 280px !important;
+  max-width: 75% !important;
+  max-height: 75% !important;
+  object-fit: contain !important;
+  display: block;
+}
+  
+/* ESTADIO FC VIDEO HIGHLIGHTS */
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.video-card {
+  background: #111;
+  border: 1px solid rgba(214, 166, 46, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  border-color: #d6a62e;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-card h3 {
+  color: #d6a62e;
+  font-size: 16px;
+  margin: 14px 12px 4px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .video-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+/* ESTADIO FC MATCH VOTING */
+#match-voting .hub-panel {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+#match-voting h3 {
+  margin-bottom: 16px;
+}
+
+#match-voting p {
+  color: #bdbdbd;
+  line-height: 1.6;
+}
+
+#match-voting select,
+#match-voting input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: #151515;
+  color: white;
+}
+
+#match-voting button {
+  margin: 8px 8px 8px 0;
+}
+
+#votingResults,
+#votingForm,
+#votingMatch {
+  margin-top: 18px;
+}
+
+.voting-player {
+  padding: 14px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+  
+/* HOMEPAGE UPGRADE — HERO SECTION */
+.hero {
+  min-height: 690px;
+  background:
+    radial-gradient(circle at 78% 45%, rgba(215,173,80,.20), transparent 30%),
+    linear-gradient(120deg, #080808 15%, #17130b 65%, #090909 100%);
+}
+
+.hero-content {
+  max-width: 690px;
+  padding: 105px 0;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 8vw, 100px);
+  line-height: .94;
+  letter-spacing: -5px;
+  margin: 22px 0;
+  text-shadow: 0 5px 25px rgba(0,0,0,.45);
+}
+
+.hero p {
+  max-width: 510px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #d0c9ba;
+}
+
+.hero-stamp {
+  right: 10%;
+  top: 25%;
+  width: 220px;
+  height: 240px;
+  border-width: 2px;
+  background: rgba(10,10,10,.55);
+  box-shadow: 0 0 45px rgba(215,173,80,.12);
+}
+
+.hero-stamp strong {
+  font-size: 45px;
+}
+
+.hero-stamp span {
+  margin-top: 5px;
+}
+
+.hero .btn {
+  min-height: 49px;
+  padding: 14px 23px;
+  border-radius: 3px;
+}
+
+.hero .btn.primary {
+  box-shadow: 0 7px 22px rgba(215,173,80,.16);
+}
+
+.hero .btn.ghost {
+  background: rgba(0,0,0,.25);
+}
+
+@media(max-width:850px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .hero-content {
+    max-width: 620px;
+  }
+
+  .hero-stamp {
+    right: 5%;
+    top: auto;
+    bottom: 35px;
+  }
+}
+
+@media(max-width:560px) {
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-content {
+    padding: 65px 0 125px;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 13vw, 65px);
+    letter-spacing: -3px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-stamp {
+    width: 90px;
+    height: 100px;
+    bottom: 15px;
+    right: 5%;
+  }
+
+  .hero-stamp strong {
+    font-size: 19px;
+  }
+
+  .hero-stamp span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+  
+/* HOMEPAGE UPGRADE — NAVIGATION */
+header {
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid rgba(215,173,80,.25);
+  box-shadow: 0 5px 25px rgba(0,0,0,.3);
+}
+
+.nav {
+  height: 82px;
+}
+
+.brand {
+  gap: 14px;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+}
+
+.crest {
+  width: 48px;
+  height: 53px;
+  box-shadow: 0 0 15px rgba(215,173,80,.12);
+}
+
+.links {
+  gap: 19px;
+  font-size: 11px;
+}
+
+.links a {
+  position: relative;
+  padding: 10px 0;
+  transition: color .25s ease;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+
+.links a:hover::after {
+  width: 100%;
+}
+
+.menu {
+  border-radius: 4px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+@media(max-width:850px) {
+  .links {
+    top: 82px;
+    padding: 24px 5%;
+    gap: 16px;
+  }
+
+  .links a {
+    font-size: 12px;
+  }
+}
+
+@media(max-width:560px) {
+  .nav {
+    height: 72px;
+  }
+
+  .links {
+    top: 72px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .crest {
+    width: 42px;
+    height: 46px;
+  }
+}
+/* HOMEPAGE UPGRADE — WHO WE ARE */
+.about-grid {
+  gap: 65px;
+}
+
+.about-art {
+  min-height: 430px;
+  border-radius: 8px;
+  border-color: rgba(215,173,80,.3);
+  background:
+    radial-gradient(circle at center, rgba(215,173,80,.16), transparent 65%),
+    linear-gradient(145deg,#211a0d,#0b0b0b 75%);
+  box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+
+.about-art img {
+  position: relative;
+  z-index: 2;
+  width: min(72%, 300px);
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.5));
+  transition: transform .35s ease;
+}
+
+.about-art:hover img {
+  transform: scale(1.06);
+}
+
+.about-copy {
+  max-width: 540px;
+}
+
+.about-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.about-copy h2 {
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.about-copy p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.about-copy .btn {
+  margin-top: 12px;
+}
+
+@media(max-width:750px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-art {
+    min-height: 320px;
+  }
+
+  .about-art img {
+    max-height: 250px;
+  }
+
+  .about-copy {
+    max-width: none;
+  }
+}
+  /* HOMEPAGE UPGRADE — CLUB IDENTITY CARDS */
+#values .card {
+  min-height: 230px;
+  padding: 30px;
+  border-radius: 7px;
+  background: linear-gradient(145deg,#1c1b17,#101010);
+  transition: transform .25s ease, border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+#values .card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+#values .card:before {
+  width: 55px;
+  height: 3px;
+  transition: width .25s ease;
+}
+
+#values .card:hover:before {
+  width: 100%;
+}
+
+#values .card .number {
+  font-size: 43px;
+  letter-spacing: -2px;
+}
+
+#values .card h3 {
+  font-size: 16px;
+  margin-top: 20px;
+  letter-spacing: 1.2px;
+}
+
+#values .card p {
+  line-height: 1.8;
+}
+
+@media(max-width:750px) {
+  #values .cards-3 {
+    grid-template-columns: 1fr;
+  }
+
+  #values .card {
+    min-height: 190px;
+  }
+}
+  /* HOMEPAGE UPGRADE — PLAYER CARDS */
+.player-grid {
+  gap: 17px;
+}
+
+.player {
+  border-radius: 7px;
+  background: linear-gradient(145deg,#20201d,#101010);
+  padding: 22px;
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.player:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.player-top {
+  min-height: 78px;
+  margin-bottom: 18px;
+}
+
+.player .initial {
+  width: 64px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: #292315;
+  border: 1px solid rgba(215,173,80,.4);
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: 900;
+  border-radius: 4px;
+}
+
+.player .player-photo {
+  border-radius: 4px;
+  transition: transform .25s ease;
+}
+
+.player:hover .player-photo {
+  transform: scale(1.04);
+}
+
+.player .shirt {
+  background: rgba(215,173,80,.12);
+  color: var(--gold);
+  border: 1px solid rgba(215,173,80,.3);
+  border-radius: 3px;
+  padding: 5px 9px;
+  font-weight: 900;
+}
+
+.player h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 5px;
+}
+
+.player p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:850px) {
+  .player-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px) {
+  .player-grid {
+    gap: 10px;
+  }
+
+  .player {
+    padding: 15px;
+  }
+}
+  /* HOMEPAGE UPGRADE — MATCH PANELS */
+.matches {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.07),transparent 65%),
+    #090909;
+}
+
+.match-panel {
+  gap: 20px;
+}
+
+.match-box {
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  border: 1px solid rgba(215,173,80,.22);
+  border-radius: 7px;
+  padding: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.match-box h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 16px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fixture-list {
+  display: grid;
+  gap: 12px;
+}
+
+.fixture-list > * {
+  border-radius: 5px;
+}
+
+.match-box .empty {
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 15px 0;
+}
+
+@media(max-width:750px) {
+  .match-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .match-box {
+    padding: 20px;
+  }
+}
+  /* HOMEPAGE UPGRADE — CLUB MEDIA GALLERY */
+.photo-gallery {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  border-radius: 7px;
+  border: 1px solid rgba(215,173,80,.2);
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 30px rgba(0,0,0,.35);
+}
+
+.photo-card img {
+  height: 260px;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.045);
+}
+
+.photo-card figcaption {
+  padding: 14px 16px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media(max-width:750px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .photo-card img {
+    height: 210px;
+  }
+}
+
+@media(max-width:480px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card img {
+    height: 250px;
+  }
+}
+  /* HOMEPAGE UPGRADE — RECRUITMENT SECTION */
+.join {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 50%,rgba(215,173,80,.13),transparent 55%),
+    linear-gradient(120deg,#211908,#101010 65%);
+}
+
+.join-grid {
+  gap: 55px;
+  align-items: center;
+}
+
+.join h2 {
+  font-size: clamp(42px,6vw,68px);
+  letter-spacing: -2px;
+  margin: 18px 0 24px;
+}
+
+.join-grid > div:first-child p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.form {
+  padding: 30px;
+  border: 1px solid rgba(215,173,80,.4);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+
+.form input,
+.form select,
+.form textarea {
+  border-radius: 4px;
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(215,173,80,.12);
+}
+
+.form button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.notice {
+  line-height: 1.7;
+  padding-top: 5px;
+}
+
+@media(max-width:850px) {
+  .join-grid {
+    gap: 30px;
+  }
+
+  .form {
+    padding: 22px;
+  }
+}
+  /* HOMEPAGE UPGRADE — PHOTO GALLERY */
+#gallery {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.06),transparent 65%),
+    #090909;
+}
+
+.photo-gallery {
+  gap: 18px;
+}
+
+.photo-card {
+  border: 1px solid rgba(215,173,80,.22);
+  border-radius: 7px;
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+  cursor: pointer;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.photo-card img {
+  height: 260px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.035);
+}
+
+.photo-card figcaption {
+  padding: 14px;
+  color: var(--gold2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media(max-width:600px) {
+  .photo-card img {
+    height: 220px;
+  }
+}
+/* HOMEPAGE UPGRADE — VIDEO HIGHLIGHTS */
+#videos {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.07),transparent 65%),
+    #0d0d0d;
+}
+
+.video-gallery {
+  gap: 20px;
+}
+
+.video-card {
+  overflow: hidden;
+  border: 1px solid rgba(215,173,80,.22);
+  border-radius: 8px;
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  background: #000;
+}
+
+.video-card h3 {
+  padding: 12px 14px;
+  color: var(--gold2);
+  font-size: 13px;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+@media(max-width:600px) {
+  .video-gallery {
+    gap: 14px;
+  }
+}
+  /* HOMEPAGE UPGRADE — JERSEY SHOP */
+#shop {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.08),transparent 65%),
+    #090909;
+}
+
+#shop .shop-card,
+#shop .jersey-card {
+  border: 1px solid rgba(215,173,80,.25);
+  border-radius: 9px;
+  background: linear-gradient(145deg,#1b1b18,#101010);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+#shop .shop-card:hover,
+#shop .jersey-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+
+#shop .price {
+  color: var(--gold2);
+  font-weight: 900;
+}
+
+#shop .btn {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#shop .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(215,173,80,.18);
+}
+  /* HOMEPAGE UPGRADE — FOOTER */
+footer {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(215,173,80,.07),transparent 70%),
+    #050505;
+  border-top: 1px solid rgba(215,173,80,.3);
+  padding: 30px 0;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.foot strong {
+  color: var(--gold2);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.foot > div {
+  transition: color .25s ease;
+}
+
+.foot > div:hover {
+  color: var(--white);
+}
+
+@media(max-width:650px) {
+  .foot {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+  /* HOMEPAGE UPGRADE — MOBILE RESPONSIVENESS */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+@media(max-width:600px) {
+  .wrap {
+    width: min(100% - 32px, 100%);
+  }
+
+  section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .section-head {
+    gap: 15px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(27px, 8vw, 36px);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions .btn {
+    max-width: 100%;
+  }
+
+  .shop-grid,
+  .join-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:380px) {
+  .player-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="crest">EFC</span><span>ESTADIO FC<small>CHOKAA • FOOTBALL CLUB</small></span></a>
+<button class="menu" id="menuBtn" aria-label="Toggle navigation">MENU ☰</button>
+<nav class="links" id="navLinks"><a href="#about">The Club</a><a href="#squad">Squad</a><a href="#matches">Fixtures</a><a href="#teamhub">Team hub</a><a href="#values">Our Code</a><a href="#gallery">Gallery</a><a href="#shop">Jerseys</a><a href="#join">Join Us</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">Chokaa • Football • Community</div>
+<h1>Built by<br><span>passion.</span><br>Driven by purpose.</h1>
+<p>We are ESTADIO FC. A team that brings people together through football, discipline and the hunger to improve every day.</p>
+<div class="actions"><a class="btn primary" href="#squad">Meet the squad</a><a class="btn ghost" href="#join">Become part of us</a></div>
+</div></div><div class="hero-stamp"><strong>EFC</strong><span>ESTADIO FC</span><span>CHOKAA</span></div></section>
+<div class="ticker"><div>ONE CLUB ✦ ONE FAMILY ✦ ONE DREAM ✦ TO STRIVE TO BE THE BEST ✦</div></div>
+<section id="about" class="about"><div class="wrap about-grid">
+<div class="about-art badge-art">
+  <img src="estadio-fc-badge.webp"
+       alt="Official ESTADIO FC football club badge">
+</div>
+<div class="about-copy"><div class="eyebrow">Who we are</div><h2>More than a team.<br><span class="gold">A standard.</span></h2>
+<p>ESTADIO FC is built around the belief that football is bigger than the ninety minutes. We compete, learn, support one another and represent our club with pride.</p>
+<p>Our home training ground is MOP. Whether on the training pitch or on match day, we expect commitment, respect and a team-first attitude.</p>
+<a class="btn ghost" href="#values">Our club principles</a></div>
+</div></section>
+<section id="values"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What drives us</div><h2>Our <span class="gold">identity</span></h2></div><p>Our motto is not just a phrase. It is the standard we work towards together.</p></div>
+<div class="grid cards-3">
+<article class="card"><div class="number">01</div><h3>Strive to be the best</h3><p>We keep learning, training and pushing our limits as individuals and as a team.</p></article>
+<article class="card"><div class="number">02</div><h3>Respect the badge</h3><p>We represent ESTADIO with discipline, sportsmanship and respect for teammates and opponents.</p></article>
+<article class="card"><div class="number">03</div><h3>One team, one family</h3><p>We celebrate together, take responsibility together and never leave a teammate behind.</p></article>
+</div></div></section>
+<section id="squad" class="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The people behind the badge</div><h2>Meet the <span class="gold">squad</span></h2></div><p>Meet the current ESTADIO FC squad, with updated shirt numbers and playing positions.</p></div>
+<p class="gold" style="font-size:12px;font-weight:900;letter-spacing:1px;margin:-18px 0 20px">21 REGISTERED SQUAD MEMBERS</p><div class="squad-tools"><input id="playerSearch" type="search" placeholder="Search player name…" aria-label="Search players"><select id="roleFilter" aria-label="Filter players"><option value="all">All squad members</option><option value="leadership">Leadership</option><option value="squad">Squad</option></select></div>
+<div class="player-grid" id="playerGrid">
+<div class="player" data-name="jeff" data-group="squad">
+<div class="player-top"><div class="initial">J</div><span class="shirt">#4</span></div>
+<h3>Jeff</h3><p>Defender</p></div>
+<div class="player" data-name="curtis" data-group="squad">
+<div class="player-top"><div class="initial">C</div><span class="shirt">#66</span></div>
+<h3>Curtis</h3><p>Defender</p></div>
+<div class="player" data-name="osteen" data-group="squad">
+<div class="player-top"><div class="initial">O</div><span class="shirt">#10</span></div>
+<h3>Osteen</h3><p>Winger</p></div>
+<div class="player" data-name="njoro" data-group="squad">
+<div class="player-top"><div class="initial">N</div><span class="shirt">#30</span></div>
+<h3>Njoro</h3><p>Forward</p></div>
+<div class="player" data-name="teddy" data-group="squad">
+<div class="player-top"><div class="initial">T</div><span class="shirt">#22</span></div>
+<h3>Teddy</h3><p>Defender</p></div>
+<div class="player" data-name="ezra" data-group="squad">
+<div class="player-top"><div class="initial">E</div><span class="shirt">#6</span></div>
+<h3>Ezra</h3><p>Defensive midfielder</p></div>
+<div class="player" data-name="kid" data-group="squad">
+<div class="player-top"><div class="initial">K</div><span class="shirt">#80</span></div>
+<h3>Kid</h3><p>Attacking midfielder</p></div>
+<div class="player" data-name="sam" data-group="squad">
+<div class="player-top"><div class="initial">S</div><span class="shirt">#01</span></div>
+<h3>Sam</h3><p>Goalkeeper</p></div>
+<div class="player" data-name="rooney" data-group="squad">
+<div class="player-top"><div class="initial">R</div><span class="shirt">#37</span></div>
+<h3>Rooney</h3><p>Defender</p></div>
+<div class="player" data-name="steve" data-group="squad">
+<div class="player-top"><div class="initial">S</div><span class="shirt">#26</span></div>
+<h3>Steve</h3><p>Defender</p></div>
+<div class="player" data-name="simon" data-group="squad">
+<div class="player-top"><div class="initial">S</div><span class="shirt">#14</span></div>
+<h3>Simon</h3><p>Forward</p></div>
+<div class="player" data-name="bori" data-group="squad">
+<div class="player-top"><div class="initial">B</div><span class="shirt">#8</span></div>
+<h3>Bori</h3><p>Central midfielder</p></div>
+<div class="player" data-name="josee" data-group="squad">
+<div class="player-top"><div class="initial">J</div><span class="shirt">#13</span></div>
+<h3>Josee</h3><p>Winger</p></div>
+<div class="player" data-name="dasure" data-group="squad">
+<div class="player-top"><div class="initial">D</div><span class="shirt">#17</span></div>
+<h3>Dasure</h3><p>Forward</p></div>
+<div class="player" data-name="marcel" data-group="squad">
+<div class="player-top"><div class="initial">M</div><span class="shirt">#7</span></div>
+<h3>Marcel</h3><p>Full-back</p></div>
+<div class="player" data-name="sala" data-group="squad">
+<div class="player-top"><div class="initial">S</div><span class="shirt">#11</span></div>
+<h3>Sala</h3><p>Winger</p></div>
+<div class="player" data-name="ericko" data-group="squad">
+<div class="player-top"><div class="initial">E</div><span class="shirt">#34</span></div>
+<h3>Ericko</h3><p>Striker</p></div>
+<div class="player" data-name="jack" data-group="squad">
+<div class="player-top"><div class="initial">J</div><span class="shirt">#19</span></div>
+<h3>Jack</h3><p>Striker</p></div>
+<div class="player" data-name="ben" data-group="squad">
+<div class="player-top"><div class="initial">B</div><span class="shirt">#44</span></div>
+<h3>Ben</h3><p>Defender</p></div>
+<div class="player" data-name="wayne" data-group="squad">
+<div class="player-top"><div class="initial">W</div><span class="shirt">#20</span></div>
+<h3>Wayne</h3><p>Forward</p></div>
+<div class="player" data-name="abel" data-group="squad">
+<div class="player-top"><div class="initial">A</div><span class="shirt">#35</span></div>
+<h3>Abel</h3><p>Central midfielder</p></div>
+</div><p id="noPlayers" class="empty" style="display:none;margin-top:14px">No players match that search.</p>
+</div></section>
+<section id="matches" class="matches"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The competition</div><h2>Fixtures & <span class="gold">results</span></h2></div><p>Follow the team's journey. Match information can be added here as fixtures are confirmed.</p></div>
+<div class="match-panel"><div class="match-box"><h3><span class="gold">Upcoming</span> fixtures</h3><div id="publicUpcoming" class="fixture-list"><div class="empty">No upcoming fixtures have been published yet.</div></div></div><div class="match-box"><h3><span class="gold">Latest</span> results</h3><div id="publicResults" class="fixture-list"><div class="empty">Match results will appear here after games are played.</div></div></div></div>
+</div></section>
+
+</div></section>
+
+<section id="match-voting" class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The fans decide</div>
+        <h2>Match <span class="gold">ratings</span></h2>
+      </div>
+      <p>Rate every player's performance and vote for your Player of the Match.</p>
+    </div>
+
+    <div class="hub-panel">
+      <h3><span class="gold">Player of the</span> Match voting</h3>
+
+      <p id="votingStatus">No match voting is currently open.</p>
+
+      <div id="votingMatch"></div>
+      <div id="votingForm"></div>
+      <div id="votingResults"></div>
+
+      <button id="votingLogin" class="btn primary" type="button">
+        Sign in with Google to vote
+      </button>
+
+      <div id="votingMessage" class="toast" role="status"></div>
+    </div>
+
+    <div class="hub-panel" style="margin-top:18px">
+      <h3><span class="gold">Admin</span> voting controls</h3>
+
+      <div id="votingAdmin" hidden>
+        <label for="votingMatchSelect">Select completed match</label>
+        <select id="votingMatchSelect"></select>
+
+        <button id="openVoting" class="btn primary" type="button">
+          Open voting
+        </button>
+
+        <button id="closeVoting" class="btn ghost" type="button">
+          Close voting and publish results
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teamhub" class="about">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Shared team workspace</div><h2>ESTADIO <span class="gold">team hub</span></h2></div>
+    <p>Keep player records, matchday lineups and fixtures organised in one place.</p>
+  </div>
+  <div class="hub-grid">
+    <div class="hub-panel">
+      <h3><span class="gold">Matchday</span> lineup</h3>
+      <div class="hub-form" style="margin-bottom:14px">
+        <div class="full"><label for="formation">Formation</label><select id="formation"><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>3-5-2</option></select></div>
+      </div>
+      <div class="lineup-board" id="lineupBoard" aria-label="Football lineup">
+        <div class="lineup-row" id="lineupAttack"></div>
+        <div class="lineup-row" id="lineupMid"></div>
+        <div class="lineup-row" id="lineupDef"></div>
+        <div class="lineup-row" id="lineupExtra"></div>
+        <div class="lineup-row" id="lineupKeeper"></div>
+      </div>
+      <p class="notice">Choose players for each position. Save the lineup on this device.</p>
+      <button class="btn primary" id="saveLineup" type="button">Save lineup</button>
+      <div class="toast" id="lineupToast" role="status"></div>
+    </div>
+    <div class="hub-panel">
+      <h3><span class="gold">Fixtures</span> manager</h3>
+      <form id="fixtureForm" class="hub-form">
+        <div><label for="opponent">Opponent</label><input id="opponent" required placeholder="Opponent/team"></div>
+        <div><label for="matchDate">Date</label><input id="matchDate" type="date" required></div>
+        <div><label for="venue">Venue</label><input id="venue" placeholder="Match venue"></div>
+        <div><label for="matchType">Status</label><select id="matchType"><option value="upcoming">Upcoming</option><option value="result">Result</option></select></div>
+        <div><label for="score">Score (if played)</label><input id="score" placeholder="e.g. 2-1"></div>
+        <button class="btn primary" type="submit">Add fixture / result</button>
+      </form>
+      <div class="fixture-list" id="managedFixtures"></div>
+      <div class="toast" id="fixtureToast" role="status"></div>
+    </div>
+  </div>
+  <div class="hub-panel" style="margin-bottom:18px">
+  <h3><span class="gold">Admin</span> access</h3>
+  <p id="adminStatus">Sign in to manage ESTADIO FC player statistics.</p>
+  <button class="btn primary" id="adminLogin" type="button">
+    Sign in with Google
+  </button>
+  <button class="btn ghost" id="adminLogout" type="button" hidden>
+    Sign out
+  </button>
+</div>
+  <div class="hub-panel" style="margin-top:18px">
+    <h3><span class="gold">Player</span> records</h3>
+    <p class="notice">Open a player card in the squad section to view and update appearances, goals and assists.</p>
+  </div>
+  <p class="notice" style="margin-top:15px">Shared-team note: changes are currently saved in this browser only. To let several officials update the same live website from different phones or computers, the site will need hosting, individual access and a shared online database.</p>
+</div>
+</section>
+
+<section id="code"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The ESTADIO standard</div><h2>Our <span class="gold">club code</span></h2></div><p>Clear expectations help us protect the team culture and keep football enjoyable and competitive.</p></div>
+<div class="grid rules-grid">
+<div class="rule"><b>01</b><div><strong>Training & commitment</strong><span>Training takes place at MOP. Members are expected to attend and communicate when unavailable.</span></div></div>
+<div class="rule"><b>02</b><div><strong>Attendance</strong><span>After two absences, a player sits out the next game, in line with the club attendance rule.</span></div></div>
+<div class="rule"><b>03</b><div><strong>Discipline</strong><span>Fighting, lateness and disrespect are not accepted. Misconduct may lead to being benched.</span></div></div>
+<div class="rule"><b>04</b><div><strong>Recruitment</strong><span>New members join through invitation and a trial. There is no age limit set by the club.</span></div></div>
+<div class="rule"><b>05</b><div><strong>Club representation</strong><span>Players wear their ESTADIO jerseys during matches and represent the club with pride.</span></div></div>
+<div class="rule"><b>06</b><div><strong>Leadership & voting</strong><span>Captain and vice-captain voting is for jersey owners. Candidates must have at least 1.5 years with the club.</span></div></div>
+<div class="rule"><b>07</b><div><strong>Club contributions</strong><span>The captain keeps track of team contributions for jerseys and turfs.</span></div></div>
+<div class="rule"><b>08</b><div><strong>Team first</strong><span>Support teammates, respect decisions and put the club's interests before personal disputes.</span></div></div>
+</div></div></section>
+<section id="gallery" class="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Moments that make us</div><h2>Club <span class="gold">gallery</span></h2></div><p>Real ESTADIO FC moments from match nights, team gatherings and club life.</p></div>
+<div class="photo-gallery">
+<figure class="photo-card"><img src="IMG-20261116-WA0035.jpg" alt="ESTADIO FC team group photo"><figcaption>One team. One family.</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261018-WA0009.jpg" alt="ESTADIO FC players during a match"><figcaption>Match action</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261116-WA0059.jpg" alt="ESTADIO FC team group photo"><figcaption>Team moments</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261018-WA0043.jpg" alt="ESTADIO FC players on the pitch"><figcaption>On the pitch</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261116-WA0072.jpg" alt="ESTADIO FC players together"><figcaption>Squad spirit</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261116-WA0055.jpg" alt="ESTADIO FC players wearing club kit"><figcaption>Club colours</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261116-WA0062.jpg" alt="ESTADIO FC players in red and black kits"><figcaption>Match day</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20261018-WA0024.jpg" alt="ESTADIO FC players on the football pitch"><figcaption>Football family</figcaption></figure>
+<figure class="photo-card"><img src="IMG-20260525-WA0009.jpg" alt="ESTADIO FC formation graphic"><figcaption>Our formation</figcaption></figure>
+<div id="photoGallery"></div>
+</div></div></section>
+  
+<script>
+const galleryBox = document.getElementById('photoGallery');
+
+const newPhotos = Array.from({ length: 22 }, (_, i) => ({
+  src: `gallery/pic%20${i + 1}.jpg`,
+  caption: `ESTADIO FC moment ${i + 1}`
+}));
+
+newPhotos.forEach((photo, i) => {
+  const figure = document.createElement('figure');
+  figure.className = 'photo-card';
+
+  const img = document.createElement('img');
+  img.src = photo.src;
+  img.alt = photo.caption;
+  img.loading = 'lazy';
+
+  const caption = document.createElement('figcaption');
+  caption.textContent = photo.caption;
+
+  figure.append(img, caption);
+  figure.addEventListener('click', () => openPhoto(i));
+
+  galleryBox.appendChild(figure);
+});
+
+galleryBox.style.display = 'contents';
+
+const viewer = document.createElement('div');
+viewer.id = 'photoViewer';
+viewer.innerHTML = `
+  <button id="photoClose" aria-label="Close">✕</button>
+  <button id="photoPrev" aria-label="Previous">❮</button>
+  <div class="viewer-content">
+    <img id="viewerImage" alt="ESTADIO FC gallery photo">
+    <p id="viewerCaption"></p>
+    <p id="viewerCount"></p>
+  </div>
+  <button id="photoNext" aria-label="Next">❯</button>
+`;
+document.body.appendChild(viewer);
+
+const viewerStyle = document.createElement('style');
+viewerStyle.textContent = `
+  #photoViewer {
+    display:none; position:fixed; inset:0; z-index:99999;
+    background:rgba(0,0,0,.96); align-items:center;
+    justify-content:space-around; padding:15px;
+  }
+  #photoViewer.open { display:flex; }
+  #photoViewer button {
+    background:#d6a62e; color:#111; border:0;
+    padding:12px 16px; border-radius:6px;
+    font-size:20px; cursor:pointer;
+  }
+  #photoClose { position:absolute; top:18px; right:18px; }
+  .viewer-content { text-align:center; max-width:80%; }
+  #viewerImage {
+    max-width:100%; max-height:78vh; object-fit:contain;
+  }
+  #viewerCaption, #viewerCount { color:white; }
+  #photoGallery { display:grid; grid-template-columns:inherit; gap:inherit; }
+  @media(max-width:600px) {
+    #photoViewer { gap:8px; }
+    #photoViewer button { padding:9px; font-size:16px; }
+    .viewer-content { max-width:75%; }
+  }
+`;
+document.head.appendChild(viewerStyle);
+
+let currentPhoto = 0;
+
+function openPhoto(index) {
+  currentPhoto = index;
+  showPhoto();
+  viewer.classList.add('open');
+}
+
+function showPhoto() {
+  const photo = newPhotos[currentPhoto];
+  document.getElementById('viewerImage').src = photo.src;
+  document.getElementById('viewerCaption').textContent = photo.caption;
+  document.getElementById('viewerCount').textContent =
+    `${currentPhoto + 1} / ${newPhotos.length}`;
+}
+
+document.getElementById('photoPrev').onclick = () => {
+  currentPhoto = (currentPhoto - 1 + newPhotos.length) % newPhotos.length;
+  showPhoto();
+};
+
+document.getElementById('photoNext').onclick = () => {
+  currentPhoto = (currentPhoto + 1) % newPhotos.length;
+  showPhoto();
+};
+
+document.getElementById('photoClose').onclick = () =>
+  viewer.classList.remove('open');
+
+viewer.addEventListener('click', e => {
+  if (e.target === viewer) viewer.classList.remove('open');
+});
+
+document.addEventListener('keydown', e => {
+  if (!viewer.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') document.getElementById('photoNext').click();
+  if (e.key === 'ArrowLeft') document.getElementById('photoPrev').click();
+  if (e.key === 'Escape') viewer.classList.remove('open');
+});
+</script>
+
+<section id="videos" class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Watch our moments</div>
+        <h2>Video <span class="gold">highlights</span></h2>
+      </div>
+      <p>Match action, skills and unforgettable ESTADIO FC moments.</p>
+    </div>
+
+    <div class="video-gallery">
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%201.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 1</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%202.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 2</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%203.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 3</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%204.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 4</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%205.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 5</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%206.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 6</h3>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="videos/vid%207.mp4" type="video/mp4">
+        </video>
+        <h3>ESTADIO FC Clip 7</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Wear the badge</div><h2>ESTADIO <span class="gold">jersey shop</span></h2></div><p>Show your support in the club's black-and-gold colours.</p></div>
+<div class="shop-grid"><img class="shop-photo" src="estadio-home-jersey.webp" alt="Official black and gold ESTADIO FC jersey"><div class="shop-panel"><div class="eyebrow">Official club jersey</div><h3>ESTADIO FC Home Jersey</h3><p>Black performance-style shirt with gold ESTADIO details and club crest.</p><div class="shop-price">KSh 1,000</div><p>Jersey price: KSh 1,000. Stock is expected to arrive soon; ordering and payment details will be announced once the jerseys are available.</p><p><strong class="gold">Availability:</strong> Awaiting stock arrival</p><p><strong class="gold">Payment:</strong> To be added when stock arrives. No online payment is being collected yet.</p></div></div>
+</div></section>
+<section id="join" class="join"><div class="wrap join-grid"><div><div class="eyebrow">Your journey starts here</div><h2>Ready to wear<br><span class="gold">the badge?</span></h2><p>ESTADIO FC welcomes interest from players who are ready to learn, compete and contribute. Recruitment is through invitation and trial.</p><p><strong class="gold">Training base:</strong> MOP<br><strong class="gold">Club:</strong> ESTADIO FC, Chokaa</p></div>
+<form class="form" id="joinForm">
+<div><label for="name">Full name</label><input id="name" name="name" required placeholder="Your name"></div>
+<div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required placeholder="Your contact"></div>
+<div><label for="position">Preferred position</label><select id="position" name="position"><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option><option>Flexible</option></select></div>
+<div><label for="experience">Football experience</label><select id="experience" name="experience"><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></div>
+<div class="full"><label for="message">A little about yourself</label><textarea id="message" name="message" placeholder="Tell us why you want to join ESTADIO FC"></textarea></div>
+<button class="btn primary" type="submit">Prepare application</button>
+<div class="notice">This is a front-end demo form. It does not send or store applications until a club contact or backend is connected.</div>
+<div class="toast" id="formToast" role="status"></div>
+</form></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>ESTADIO FC</strong><br>To strive to be the best.</div><div>Chokaa • Training at MOP</div><div>© <span id="year"></span> ESTADIO FC. All rights reserved.</div></div></footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  addDoc,
+  deleteDoc,
+  getDocs,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvFVlhcAv6c6HP2Lrq619GLmgu8I5ijr0",
+    authDomain: "estadio-fc.firebaseapp.com",
+    projectId: "estadio-fc",
+    storageBucket: "estadio-fc.firebasestorage.app",
+    messagingSenderId: "89043125423",
+    appId: "1:89043125423:web:bd65d15a16128c8fb2c05a",
+    measurementId: "G-N0CEFQYTQ9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const adminEmail = "kidluffy723@gmail.com";
+  const loginButton = document.getElementById("adminLogin");
+  const logoutButton = document.getElementById("adminLogout");
+  const status = document.getElementById("adminStatus");
+
+  loginButton.addEventListener("click", async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      status.textContent = "Login failed: " + error.message;
+    }
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      status.textContent = "Sign-out failed: " + error.message;
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    const isAdmin =
+      user &&
+      user.email === adminEmail &&
+      user.emailVerified === true;
+
+    if (isAdmin) {
+      status.textContent = "Admin access granted: " + user.email;
+      loginButton.hidden = true;
+      logoutButton.hidden = false;
+    } else {
+      loginButton.hidden = false;
+      logoutButton.hidden = true;
+
+      status.textContent = user
+        ? "Signed in as " + user.email + ". This account is not authorised."
+        : "Sign in with your admin Google account to manage player statistics.";
+    }
+  });
+
+
+window.estadioFirebase = {
+  auth,
+  db,
+  collection,
+  doc,
+  onSnapshot,
+  setDoc,
+  addDoc,
+  deleteDoc,
+  getDocs,
+  getDoc,
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup
+};
+window.dispatchEvent(new Event("estadio-firebase-ready"));
+  console.log("ESTADIO FC Firebase connected.");
+</script>
+  <script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const search=document.getElementById('playerSearch'),filter=document.getElementById('roleFilter'),players=[...document.querySelectorAll('.player')];
+function filterPlayers(){const q=search.value.toLowerCase().trim(),f=filter.value;let shown=0;players.forEach(p=>{const ok=p.dataset.name.includes(q)&&(f==='all'||p.dataset.group===f);p.style.display=ok?'block':'none';if(ok)shown++});document.getElementById('noPlayers').style.display=shown?'none':'block'}
+search.addEventListener('input',filterPlayers);filter.addEventListener('change',filterPlayers);
+document.getElementById('year').textContent=new Date().getFullYear();
+
+
+// ESTADIO FC shared player statistics (Firebase Firestore).
+const playerCards = [...document.querySelectorAll('.player')];
+let playerStats = {};
+let isEstadioAdmin = false;
+
+function startFirebasePlayerStats() {
+  const fb = window.estadioFirebase;
+  if (!fb) return;
+
+const { auth, db, collection, doc, onSnapshot, setDoc, addDoc, onAuthStateChanged } = fb;
+
+  function playerDocumentId(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, '-');
+  }
+
+  // Create player statistics profiles.
+  playerCards.forEach(card => {
+    const playerName = card.dataset.name;
+const playerPhotos = {
+  kid: 'player-photos/kid.jpg',
+  jeff: 'player-photos/jeff.jpg',
+  teddy: 'player-photos/teddy.jpg',
+  njoro: 'player-photos/njoro.jpg',
+  steve: 'player-photos/steve.jpg',
+  ben: 'player-photos/ben.jpg',
+  ezra: 'player-photos/ezra.jpg',
+  dasure: 'player-photos/dasure.jpg',
+  marcel: 'player-photos/marcel.jpg',
+  wayne: 'player-photos/wayne.jpg'
+};
+const photoPath = playerPhotos[playerName];
+
+if (photoPath) {
+  const initial = card.querySelector('.initial');
+
+  if (initial) {
+    const photo = document.createElement('img');
+    photo.className = 'player-photo';
+    photo.src = photoPath;
+    photo.alt = playerName.toUpperCase();
+    photo.onerror = () => photo.replaceWith(initial);
+
+    initial.replaceWith(photo);
+  }
+}
+    const profile = document.createElement('div');
+    profile.className = 'player-profile';
+
+   profile.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h3>PLAYER PROFILE</h3>
+    <button type="button" class="mini-btn" data-close-profile>
+      ✕ Close
+    </button>
+  </div>
+
+  <div class="stat-row">
+    <label>Apps <input type="number" min="0" value="0" data-stat="apps" disabled></label>
+    <label>Goals <input type="number" min="0" value="0" data-stat="goals" disabled></label>
+    <label>Assists <input type="number" min="0" value="0" data-stat="assists" disabled></label>
+  </div>
+
+  <div class="rating-section">
+    <h4>Performance Ratings</h4>
+    <p>Average rating: <strong data-rating-average>—</strong>/10</p>
+    <p>Latest match: <strong data-rating-latest>—</strong>/10</p>
+
+    <div class="rating-admin" hidden>
+      <label>
+        Match rating (0–10)
+        <input type="number" min="0" max="10" step="0.1"
+               data-match-rating placeholder="e.g. 8.5">
+      </label>
+      <button type="button" class="mini-btn" data-save-rating>
+        Save match rating
+      </button>
+    </div>
+
+    <div data-rating-history>
+      <p>No match ratings yet.</p>
+    </div>
+  </div>
+
+<button class="mini-btn" type="button" data-save-stats hidden>
+  Save player stats
+</button>
+`;
+    card.appendChild(profile);
+
+
+card.addEventListener('click', e => {
+  // Ignore clicks inside the profile or on its controls.
+  if (e.target.closest('.player-profile')) return;
+
+  // Don't restart the animation if this card is already open.
+  if (card.classList.contains('expanded')) return;
+
+  // Close any other open player card.
+  document.querySelectorAll('.player.expanded').forEach(openCard => {
+    openCard.classList.remove('expanded');
+  });
+
+  // Open this player.
+  card.classList.add('expanded');
+});
+
+profile.querySelector('[data-close-profile]').addEventListener('click', e => {
+  e.stopPropagation();
+  card.classList.remove('expanded');
+});
+
+
+   const inputs = profile.querySelectorAll('input[data-stat]');
+  const saveButton = profile.querySelector('[data-save-stats]');
+
+    function updateProfile() {
+      const stats = playerStats[playerName] || {
+        apps: 0, goals: 0, assists: 0
+      };
+
+      inputs.forEach(input => {
+        input.value = stats[input.dataset.stat] ?? 0;
+        input.disabled = !isEstadioAdmin;
+      });
+
+      saveButton.hidden = !isEstadioAdmin;
+    }
+
+    saveButton.addEventListener('click', async () => {
+      const values = {};
+
+      inputs.forEach(input => {
+        values[input.dataset.stat] = Math.max(0, Math.floor(Number(input.value) || 0));
+      });
+
+      saveButton.disabled = true;
+      saveButton.textContent = 'Saving...';
+
+      try {
+        await setDoc(doc(db, 'playerStats', playerDocumentId(playerName)), {
+          playerName,
+          ...values
+        });
+
+        saveButton.textContent = 'Saved!';
+      } catch (error) {
+        saveButton.textContent = 'Save failed';
+        console.error('Player stats error:', error);
+      }
+
+      saveButton.disabled = false;
+
+      setTimeout(() => {
+        saveButton.textContent = 'Save player stats';
+      }, 1500);
+    });
+// Save individual player match ratings.
+const ratingInput = profile.querySelector('[data-match-rating]');
+const ratingButton = profile.querySelector('[data-save-rating]');
+
+ratingButton.addEventListener('click', async () => {
+  if (!isEstadioAdmin) return;
+
+  const rating = Number(ratingInput.value);
+
+  if (
+    ratingInput.value.trim() === '' ||
+    !Number.isFinite(rating) ||
+    rating < 0 ||
+    rating > 10
+  ) {
+    alert('Enter a valid rating between 0 and 10.');
+    return;
+  }
+
+  ratingButton.disabled = true;
+  ratingButton.textContent = 'Saving...';
+
+  try {
+    await addDoc(collection(db, 'matchRatings'), {
+      playerName,
+      rating,
+      createdAt: Date.now()
+    });
+
+    ratingInput.value = '';
+    ratingButton.textContent = 'Saved!';
+  } catch (error) {
+    console.error('Rating save error:', error);
+    ratingButton.textContent = 'Save failed';
+  }
+
+  ratingButton.disabled = false;
+
+  setTimeout(() => {
+    ratingButton.textContent = 'Save match rating';
+  }, 1500);
+});
+    
+    updateProfile();
+  });
+
+  // Detect whether the signed-in account is the authorised admin.
+onAuthStateChanged(auth, user => {
+  isEstadioAdmin =
+    !!user &&
+    user.email === 'kidluffy723@gmail.com' &&
+    user.emailVerified === true;
+
+  playerCards.forEach(card => {
+    const profile = card.querySelector('.player-profile');
+
+    const inputs = profile.querySelectorAll('input[data-stat]');
+   const saveButton = profile.querySelector('[data-save-stats]');
+    inputs.forEach(input => {
+      input.disabled = !isEstadioAdmin;
+    });
+
+    saveButton.hidden = !isEstadioAdmin;
+
+    const ratingAdmin = profile.querySelector('.rating-admin');
+    ratingAdmin.hidden = !isEstadioAdmin;
+  });
+});
+
+ // Load shared statistics for every visitor.
+onSnapshot(collection(db, 'playerStats'), snapshot => {
+  playerStats = {};
+
+  snapshot.forEach(document => {
+    const data = document.data();
+    if (data.playerName) {
+      playerStats[data.playerName] = data;
+    }
+  });
+
+  playerCards.forEach(card => {
+    const name = card.dataset.name;
+    const stats = playerStats[name] || {
+      apps: 0, goals: 0, assists: 0
+    };
+
+    card.querySelectorAll('.player-profile input[data-stat]').forEach(input => {
+      input.value = stats[input.dataset.stat] ?? 0;
+    });
+  });
+}, error => {
+  console.error('Could not load player statistics:', error);
+});
+
+// Load match ratings for every visitor.
+onSnapshot(collection(db, 'matchRatings'), snapshot => {
+  const ratingsByPlayer = {};
+
+  snapshot.forEach(document => {
+    const data = document.data();
+
+    if (!ratingsByPlayer[data.playerName]) {
+      ratingsByPlayer[data.playerName] = [];
+    }
+
+    ratingsByPlayer[data.playerName].push(data);
+  });
+
+  playerCards.forEach(card => {
+    const name = card.dataset.name;
+    const profile = card.querySelector('.player-profile');
+
+    const ratings = (ratingsByPlayer[name] || [])
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    const averageElement = profile.querySelector('[data-rating-average]');
+    const latestElement = profile.querySelector('[data-rating-latest]');
+    const historyElement = profile.querySelector('[data-rating-history]');
+
+    if (ratings.length === 0) {
+      averageElement.textContent = '—';
+      latestElement.textContent = '—';
+      historyElement.textContent = 'No match ratings yet.';
+      return;
+    }
+
+    const total = ratings.reduce((sum, item) => sum + item.rating, 0);
+    const average = total / ratings.length;
+
+    averageElement.textContent = average.toFixed(1);
+    latestElement.textContent = ratings[0].rating.toFixed(1);
+
+    historyElement.replaceChildren();
+
+    ratings.slice(0, 5).forEach(item => {
+      const entry = document.createElement('p');
+      entry.textContent =
+        `${item.rating.toFixed(1)}/10 — ${new Date(item.createdAt).toLocaleDateString()}`;
+
+      historyElement.appendChild(entry);
+    });
+  });
+}, error => {
+  console.error('Could not load match ratings:', error);
+});
+
+} // End of startFirebasePlayerStats()
+  
+// Wait for Firebase to initialise.
+if (window.estadioFirebase) {
+  startFirebasePlayerStats();
+} else {
+  window.addEventListener('estadio-firebase-ready', startFirebasePlayerStats, { once: true });
+}
+
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbxyeT9memUfzfkyrZf7Lw4Y-ZoVGQSlfvnXcyb1CBgvm5YeOgWR2osAdMjAiZhpoBtP_Q/exec";
+
+document.getElementById('joinForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const button = form.querySelector('button[type="submit"]');
+  const toast = document.getElementById('formToast');
+
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+  toast.textContent = '';
+
+  try {
+    const response = await fetch(scriptURL, {
+      method: 'POST',
+      body: new FormData(form)
+    });
+
+    const result = await response.text();
+
+    if (!result.includes('Application received successfully')) {
+      throw new Error(result);
+    }
+
+    toast.textContent = 'Application submitted successfully! ESTADIO FC will contact you.';
+    toast.classList.add('show');
+    form.reset();
+
+  } catch (error) {
+    toast.textContent = 'Submission could not be confirmed. Please try again or contact ESTADIO FC.';
+    toast.classList.add('show');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Submit Application';
+  }
+});
+
+
+
+// Lineup builder and fixture manager.
+const roster = playerCards.map(card => ({
+  name: card.querySelector('h3').textContent.trim(),
+  role: card.querySelector('p').textContent.trim(),
+  shirt: card.querySelector('.shirt').textContent.trim()
+}));
+
+const lineupKey = 'estadio_lineup_v1', fixturesKey = 'estadio_fixtures_v1';
+const formationEl = document.getElementById('formation');
+
+const formationSlots = {
+  '4-3-3': [['LW','ST','RW'],['CM','CM','DM'],['LB','CB','CB','RB'],['GK']],
+  '4-4-2': [['ST','ST'],['LM','CM','CM','RM'],['LB','CB','CB','RB'],['GK']],
+  '4-2-3-1': [['ST'],['LW','AM','RW'],['DM','DM'],['LB','CB','CB','RB'],['GK']],
+  '3-5-2': [['ST','ST'],['LM','CM','AM','CM','RM'],['CB','CB','CB'],['GK']]
+};
+
+const rowIds = ['lineupAttack','lineupMid','lineupDef','lineupExtra','lineupKeeper'];
+
+let sharedLineup = {};
+
+function drawLineup() {
+  rowIds.forEach(id => document.getElementById(id).innerHTML = '');
+
+  const groups = formationSlots[formationEl.value];
+
+  groups.forEach((group, idx) => {
+    const row = document.getElementById(rowIds[Math.min(idx, 3)]);
+
+    group.forEach((position, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'lineup-slot';
+
+      const label = document.createElement('label');
+      label.textContent = position;
+
+      const select = document.createElement('select');
+      select.dataset.slot = position + '_' + i;
+
+      select.innerHTML =
+        '<option value="">Select player</option>' +
+        roster.map(p =>
+          `<option value="${p.name}">${p.name} (${p.shirt})</option>`
+        ).join('');
+
+      select.value = sharedLineup[select.dataset.slot] || '';
+
+      slot.append(label, select);
+      row.appendChild(slot);
+    });
+  });
+}
+
+async function loadSharedLineup() {
+  const firebase = window.estadioFirebase;
+
+  try {
+    const lineupRef = firebase.doc(firebase.db, 'sharedLineups', 'current');
+
+    firebase.onSnapshot(lineupRef, snapshot => {
+      if (snapshot.exists()) {
+        sharedLineup = snapshot.data();
+        if (sharedLineup.formation) {
+          formationEl.value = sharedLineup.formation;
+        }
+      } else {
+        sharedLineup = {};
+      }
+
+      drawLineup();
+    }, error => {
+      console.error('Could not load shared lineup:', error);
+    });
+
+  } catch (error) {
+    console.error('Lineup loading error:', error);
+  }
+}
+
+formationEl.addEventListener('change', drawLineup);
+
+document.getElementById('saveLineup').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin) {
+    alert('Only the ESTADIO FC admin can save the lineup.');
+    return;
+  }
+
+  const firebase = window.estadioFirebase;
+  const button = document.getElementById('saveLineup');
+  const toast = document.getElementById('lineupToast');
+
+  const data = { formation: formationEl.value };
+
+  document.querySelectorAll('#lineupBoard select').forEach(select => {
+    data[select.dataset.slot] = select.value;
+  });
+
+  button.disabled = true;
+
+  try {
+    await firebase.setDoc(
+      firebase.doc(firebase.db, 'sharedLineups', 'current'),
+      data
+    );
+
+    toast.textContent = 'Lineup saved and shared with everyone!';
+    toast.classList.add('show');
+
+  } catch (error) {
+    console.error('Could not save lineup:', error);
+    toast.textContent = 'Could not save lineup. Please try again.';
+    toast.classList.add('show');
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+if (window.estadioFirebase) {
+  loadSharedLineup();
+} else {
+  window.addEventListener('estadio-firebase-ready', loadSharedLineup, { once: true });
+}
+
+
+let managedFixtures = [];
+
+const fixtureForm = document.getElementById('fixtureForm');
+const managedList = document.getElementById('managedFixtures');
+const fixtureToast = document.getElementById('fixtureToast');
+
+function showFixtureToast(message) {
+  fixtureToast.textContent = message;
+  fixtureToast.classList.add('show');
+}
+
+function renderFixtures() {
+  const up = document.getElementById('publicUpcoming');
+  const res = document.getElementById('publicResults');
+
+  managedList.innerHTML = '';
+  up.innerHTML = '';
+  res.innerHTML = '';
+
+  const sorted = [...managedFixtures].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  sorted.forEach(f => {
+    const line = document.createElement('div');
+    line.className = 'fixture-item';
+
+    const info = document.createElement('div');
+    info.innerHTML = `<strong></strong><small></small>`;
+    info.querySelector('strong').textContent = f.opponent;
+    info.querySelector('small').textContent =
+      `${f.date}${f.venue ? ' • ' + f.venue : ''} • ${
+        f.status === 'result'
+          ? 'Result: ' + (f.score || 'Score not entered')
+          : 'Upcoming'
+      }`;
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = 'Remove';
+
+    del.addEventListener('click', async () => {
+      if (!window.isEstadioAdmin) return;
+
+      try {
+        const { db, doc, deleteDoc } = window.estadioFirebase;
+        await deleteDoc(doc(db, 'matchFixtures', f.id));
+        showFixtureToast('Fixture removed successfully.');
+      } catch (error) {
+        console.error(error);
+        showFixtureToast('Could not remove fixture. Please try again.');
+      }
+    });
+
+    line.append(info, del);
+    managedList.appendChild(line);
+
+    const publicLine = document.createElement('div');
+    publicLine.className = 'fixture-item';
+
+    const publicInfo = document.createElement('div');
+    publicInfo.innerHTML = `<strong></strong><small></small>`;
+    publicInfo.querySelector('strong').textContent = f.opponent;
+    publicInfo.querySelector('small').textContent =
+      `${f.date}${f.venue ? ' • ' + f.venue : ''}`;
+
+    const score = document.createElement('strong');
+    score.textContent =
+      f.status === 'result' ? (f.score || 'Result') : 'Upcoming';
+
+    publicLine.append(publicInfo, score);
+
+    (f.status === 'result' ? res : up).appendChild(publicLine);
+  });
+
+  if (!up.children.length) {
+    up.innerHTML = '<div class="empty">No upcoming fixtures have been published yet.</div>';
+  }
+
+  if (!res.children.length) {
+    res.innerHTML = '<div class="empty">Match results will appear here after games are played.</div>';
+  }
+}
+
+function startFixtureManager() {
+  const firebase = window.estadioFirebase;
+  if (!firebase) return;
+
+  const {
+    auth,
+    db,
+    collection,
+    onSnapshot,
+    addDoc,
+    onAuthStateChanged
+  } = firebase;
+
+  onAuthStateChanged(auth, user => {
+    const isAdmin = !!(
+      user &&
+      user.email === 'kidluffy723@gmail.com' &&
+      user.emailVerified
+    );
+
+    window.isEstadioAdmin = isAdmin;
+    renderVotingAdmin();
+    document.getElementById('openVoting').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin) return;
+
+  const matchId = votingMatchSelect.value;
+  const match = managedFixtures.find(f => f.id === matchId);
+
+  if (!match) {
+    showVotingMessage('Please select a completed match.');
+    return;
+  }
+
+  try {
+    const { db, doc, setDoc } = window.estadioFirebase;
+
+    await setDoc(doc(db, 'matchVoting', matchId), {
+      matchId,
+      opponent: match.opponent,
+      date: match.date,
+      score: match.score || '',
+      venue: match.venue || '',
+      status: 'open'
+    });
+
+    showVotingMessage('Voting opened successfully!');
+  } catch (error) {
+    console.error(error);
+    showVotingMessage('Could not open voting.');
+  }
+});
+    document.getElementById('closeVoting').addEventListener('click', async () => {
+  if (!window.isEstadioAdmin || !activeVoting) {
+    showVotingMessage('There is no open match to close.');
+    return;
+  }
+
+  if (!confirm('Close voting and publish the results?')) return;
+
+  try {
+    const { db, doc, getDocs, collection, setDoc } =
+      window.estadioFirebase;
+
+    const matchId = activeVoting.id;
+    const snapshot = await getDocs(collection(db, 'matchVotes'));
+
+    const votes = snapshot.docs
+      .map(d => d.data())
+      .filter(v => v.matchId === matchId);
+
+    if (!votes.length) {
+      showVotingMessage('No votes have been submitted yet.');
+      return;
+    }
+
+    const players = getVotingPlayers();
+
+    const results = players.map(player => {
+      const ratings = votes
+        .map(v => v.ratings?.[player.id])
+        .filter(r => Number.isFinite(r));
+
+      const motmVotes = votes.filter(
+        v => v.motm === player.id
+      ).length;
+
+      const average = ratings.length
+        ? ratings.reduce((sum, r) => sum + r, 0) / ratings.length
+        : 0;
+
+      return {
+        id: player.id,
+        name: player.name,
+        averageRating: Number(average.toFixed(2)),
+        motmVotes,
+        motmPercentage: Number(
+          ((motmVotes / votes.length) * 100).toFixed(1)
+        )
+      };
+    });
+
+    results.sort((a, b) =>
+      b.averageRating - a.averageRating
+    );
+
+    await setDoc(doc(db, 'matchResults', matchId), {
+      matchId,
+      opponent: activeVoting.opponent,
+      date: activeVoting.date,
+      totalVotes: votes.length,
+      players: results,
+      topThree: results.slice(0, 3),
+      playerOfTheMatch: results[0],
+      publishedAt: new Date().toISOString()
+    });
+
+    await setDoc(
+      doc(db, 'matchVoting', matchId),
+      { status: 'closed' },
+      { merge: true }
+    );
+
+    showVotingMessage('Voting closed. Results published!');
+  } catch (error) {
+    console.error('Closing voting error:', error);
+    showVotingMessage('Could not close voting. Please try again.');
+  }
+});
+
+    fixtureForm.hidden = !isAdmin;
+    managedList.hidden = !isAdmin;
+    fixtureToast.hidden = !isAdmin;
+  });
+
+  onSnapshot(collection(db, 'matchFixtures'), snapshot => {
+    managedFixtures = snapshot.docs.map(document => ({
+      id: document.id,
+      ...document.data()
+    }));
+
+    renderFixtures();
+    renderVotingAdmin();
+  }, error => {
+    console.error('Fixture loading error:', error);
+    showFixtureToast('Could not load fixtures.');
+  });
+
+  fixtureForm.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    if (!window.isEstadioAdmin) return;
+
+    const fixture = {
+      opponent: document.getElementById('opponent').value.trim(),
+      date: document.getElementById('matchDate').value,
+      venue: document.getElementById('venue').value.trim(),
+      status: document.getElementById('matchType').value,
+      score: document.getElementById('score').value.trim()
+    };
+
+    try {
+      await addDoc(collection(db, 'matchFixtures'), fixture);
+      fixtureForm.reset();
+      showFixtureToast('Fixture saved successfully.');
+    } catch (error) {
+      console.error(error);
+      showFixtureToast('Could not save fixture. Please try again.');
+    }
+  });
+}
+
+if (window.estadioFirebase) {
+  startFixtureManager();
+} else {
+  window.addEventListener('estadio-firebase-ready', startFixtureManager, {
+    once: true
+  });
+}
+
+    // ESTADIO FC MATCH VOTING
+const votingLogin = document.getElementById('votingLogin');
+const votingAdmin = document.getElementById('votingAdmin');
+const votingStatus = document.getElementById('votingStatus');
+const votingMatch = document.getElementById('votingMatch');
+const votingForm = document.getElementById('votingForm');
+const votingResults = document.getElementById('votingResults');
+const votingMessage = document.getElementById('votingMessage');
+const votingMatchSelect = document.getElementById('votingMatchSelect');
+
+let votingUser = null;
+let activeVoting = null;
+
+function showVotingMessage(message) {
+  votingMessage.textContent = message;
+  votingMessage.classList.add('show');
+}
+  // ==========================================
+// ESTADIO FC - MATCH VOTING SYSTEM
+// ==========================================
+
+var votingFirebase;
+
+let votingUnsubscribe = null;
+let votingResultsUnsubscribe = null;
+let votingStarted = false;
+
+// Get all registered players.
+function getVotingPlayers() {
+  return Array.from(playerCards).map(card => ({
+    name: card.dataset.name,
+    id: card.dataset.name.trim().toLowerCase().replace(/\s+/g, '-')
+  }));
+}
+
+// Display voting messages.
+function showVotingMessage(message) {
+  if (votingMessage) {
+    votingMessage.textContent = message;
+  }
+}
+
+// Build the player rating and MOTM form.
+function renderVotingForm() {
+  if (!activeVoting || activeVoting.status !== 'open' || !votingUser) {
+    votingForm.innerHTML = '';
+    return;
+  }
+
+  const players = getVotingPlayers();
+
+  votingForm.innerHTML = `
+    <form id="playerVotingForm">
+
+      <h3>Rate every player's performance</h3>
+      <p>Give each player a rating from 1 to 10.</p>
+
+      <div class="voting-player-list">
+        ${players.map(player => `
+          <div class="voting-player-row">
+            <label for="rating-${player.id}">
+              ${player.name}
+            </label>
+
+            <select
+              id="rating-${player.id}"
+              name="rating-${player.id}"
+              required
+            >
+              <option value="">Select rating</option>
+              ${Array.from({length: 10}, (_, i) => `
+                <option value="${i + 1}">${i + 1}/10</option>
+              `).join('')}
+            </select>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3>Vote for Player of the Match</h3>
+
+      <select id="motmPlayer" required>
+        <option value="">Select Player of the Match</option>
+        ${players.map(player => `
+          <option value="${player.id}">${player.name}</option>
+        `).join('')}
+      </select>
+
+      <button class="btn primary" type="submit">
+        Submit my vote
+      </button>
+
+    </form>
+  `;
+}
+
+// Submit a vote.
+votingForm.addEventListener('submit', async e => {
+  if (e.target.id !== 'playerVotingForm') return;
+
+  e.preventDefault();
+
+  if (!votingUser || !activeVoting) {
+    showVotingMessage('Please sign in before voting.');
+    return;
+  }
+
+  const submitButton = e.target.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+
+  try {
+    const matchId = activeVoting.matchId;
+    const voteId = `${matchId}_${votingUser.uid}`;
+
+const firebase = window.estadioFirebase;
+const existingVote = await firebase.getDoc(
+  firebase.doc(firebase.db, 'matchVotes', voteId)
+);
+
+    if (existingVote.exists()) {
+      showVotingMessage('You have already voted in this match.');
+      return;
+    }
+
+    const ratings = {};
+
+    getVotingPlayers().forEach(player => {
+      const select = document.getElementById(`rating-${player.id}`);
+      const rating = Number(select.value);
+
+      if (!rating || rating < 1 || rating > 10) {
+        throw new Error(`Please rate ${player.name}.`);
+      }
+
+      ratings[player.id] = rating;
+    });
+
+    const motm = document.getElementById('motmPlayer').value;
+
+    if (!motm) {
+      throw new Error('Please select your Player of the Match.');
+    }
+
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchVotes', voteId), {
+      uid: votingUser.uid,
+      matchId,
+      ratings,
+      motm,
+      createdAt: new Date().toISOString()
+    });
+
+    showVotingMessage('Your vote has been submitted successfully!');
+    votingForm.innerHTML = '<p>Thank you for voting. Your vote cannot be changed.</p>';
+
+  } catch (error) {
+    console.error('Voting error:', error);
+    showVotingMessage(error.message || 'Unable to submit your vote.');
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+// Google sign-in.
+votingLogin.addEventListener('click', async () => {
+  try {
+    const firebase = window.estadioFirebase;
+    const provider = new firebase.GoogleAuthProvider();
+
+    await firebase.signInWithPopup(firebase.auth, provider);
+
+    showVotingMessage('You are signed in successfully.');
+  } catch (error) {
+    console.error('Google sign-in error:', error);
+    showVotingMessage('Google sign-in failed. Please try again.');
+  }
+});
+
+// Check whether the current user has already voted.
+async function checkExistingVote() {
+  if (!votingUser || !activeVoting) return false;
+
+  const firebase = window.estadioFirebase;
+  const voteId = `${activeVoting.matchId}_${votingUser.uid}`;
+
+  const vote = await firebase.getDoc(
+    firebase.doc(firebase.db, 'matchVotes', voteId)
+  );
+
+  return vote.exists();
+}
+
+// Render published results.
+function renderVotingResults(result) {
+  if (!result) {
+    votingResults.innerHTML = '';
+    return;
+  }
+
+  const players = result.topThree || [];
+
+  votingResults.innerHTML = `
+    <h3>Player of the Match results</h3>
+
+    ${players.map((player, index) => `
+      <div class="voting-result-row">
+        <strong>${index + 1}. ${player.name}</strong>
+        <span>
+          Average rating: ${Number(player.averageRating).toFixed(2)}/10
+        </span>
+        <span>
+          MOTM votes: ${Number(player.votePercentage).toFixed(1)}%
+        </span>
+      </div>
+    `).join('')}
+
+    <h3>
+      🏆 Player of the Match:
+      ${result.winner || 'Not available'}
+    </h3>
+
+    <p>Total votes: ${result.totalVotes || 0}</p>
+  `;
+}
+
+// Listen for published results.
+function listenForVotingResults(matchId) {
+  if (votingResultsUnsubscribe) {
+    votingResultsUnsubscribe();
+    votingResultsUnsubscribe = null;
+  }
+
+ const firebase = window.estadioFirebase;
+
+votingResultsUnsubscribe = firebase.onSnapshot(
+  firebase.doc(firebase.db, 'matchResults', matchId),
+    snapshot => {
+      if (snapshot.exists()) {
+        renderVotingResults(snapshot.data());
+      } else {
+        votingResults.innerHTML = '';
+      }
+    }
+  );
+}
+
+// Listen for active voting sessions.
+function startMatchVoting() {
+  if (votingStarted) return;
+  votingStarted = true;
+
+ window.estadioFirebase.onSnapshot(
+  window.estadioFirebase.collection(window.estadioFirebase.db, 'matchVoting'),
+  snapshot => {
+    const openMatch = snapshot.docs
+      .map(item => ({...item.data(), matchId: item.id}))
+      .find(item => item.status === 'open');
+
+    if (!openMatch) {
+      activeVoting = null;
+      votingStatus.textContent = 'No match voting is currently open.';
+      votingMatch.innerHTML = '';
+      votingForm.innerHTML = '';
+      votingResults.innerHTML = '';
+
+      const closedMatch = snapshot.docs
+        .map(item => ({...item.data(), matchId: item.id}))
+        .filter(item => item.status === 'closed')
+        .sort((a, b) => String(b.closedAt || '').localeCompare(String(a.closedAt || '')))[0];
+
+      if (closedMatch) {
+        votingStatus.textContent = 'Voting is closed. Published results:';
+        votingMatch.innerHTML = `
+          <p>${closedMatch.opponent || 'Match'} — ${closedMatch.date || ''}</p>
+        `;
+        listenForVotingResults(closedMatch.matchId);
+      }
+
+      return;
+    }
+
+    activeVoting = openMatch;
+
+    votingStatus.textContent = 'Voting is currently open!';
+    votingMatch.innerHTML = `
+      <h3>ESTADIO FC vs ${openMatch.opponent || 'Opponent'}</h3>
+      <p>${openMatch.date || ''}</p>
+    `;
+
+   votingResults.innerHTML = '';
+
+if (votingResultsUnsubscribe) {
+  votingResultsUnsubscribe();
+  votingResultsUnsubscribe = null;
+}
+
+if (votingUser) {
+      checkExistingVote().then(alreadyVoted => {
+        if (alreadyVoted) {
+          votingForm.innerHTML = '<p>You have already voted in this match.</p>';
+        } else {
+          renderVotingForm();
+        }
+      }).catch(error => {
+        console.error(error);
+        showVotingMessage('Unable to check your voting status.');
+      });
+    } else {
+      votingForm.innerHTML = '<p>Sign in with Google to rate players and vote.</p>';
+    }
+  });
+}
+
+// Populate completed matches in admin selector.
+function populateVotingMatches() {
+  if (!votingMatchSelect) return;
+
+  const completedMatches = managedFixtures.filter(
+    fixture => fixture.status === 'result'
+  );
+
+  votingMatchSelect.innerHTML = `
+    <option value="">Select a completed match</option>
+    ${completedMatches.map(match => `
+      <option value="${match.id}">
+        ESTADIO FC vs ${match.opponent} (${match.date})
+      </option>
+    `).join('')}
+  `;
+}
+    function renderVotingAdmin() {
+  const isAdmin = !!(
+    votingUser &&
+    votingUser.email === 'kidluffy723@gmail.com' &&
+    votingUser.emailVerified
+  );
+
+  votingAdmin.hidden = !isAdmin;
+
+  if (isAdmin) {
+    populateVotingMatches();
+  }
+}
+
+// Open voting.
+openVoting.addEventListener('click', async () => {
+  const matchId = votingMatchSelect.value;
+
+  if (!matchId) {
+    showVotingMessage('Please select a completed match.');
+    return;
+  }
+
+  const match = managedFixtures.find(item => item.id === matchId);
+
+  if (!match) {
+    showVotingMessage('Match not found.');
+    return;
+  }
+
+  try {
+    const firebase = window.estadioFirebase;
+
+await firebase.setDoc(
+  firebase.doc(firebase.db, 'matchVoting', matchId),
+  {
+      matchId,
+      opponent: match.opponent,
+      date: match.date,
+      score: match.score || '',
+      status: 'open',
+      openedAt: new Date().toISOString()
+    });
+
+    showVotingMessage('Voting has been opened.');
+  } catch (error) {
+    console.error(error);
+    showVotingMessage('Could not open voting.');
+  }
+});
+
+// Close voting and calculate results.
+closeVoting.addEventListener('click', async () => {
+  if (!activeVoting || activeVoting.status !== 'open') {
+    showVotingMessage('There is no active voting session.');
+    return;
+  }
+
+  if (!confirm('Close voting and publish the results?')) return;
+
+  const matchId = activeVoting.matchId;
+
+  try {
+   const firebase = window.estadioFirebase;
+
+const votesSnapshot = await firebase.getDocs(
+  firebase.collection(firebase.db, 'matchVotes')
+);
+
+    const votes = votesSnapshot.docs
+      .map(item => item.data())
+      .filter(vote => vote.matchId === matchId);
+
+    const players = getVotingPlayers();
+
+    const results = players.map(player => {
+      const ratings = votes
+        .map(vote => vote.ratings?.[player.id])
+        .filter(rating => Number.isFinite(rating));
+
+      const motmVotes = votes.filter(
+        vote => vote.motm === player.id
+      ).length;
+
+      const averageRating = ratings.length
+        ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
+        : 0;
+
+      const votePercentage = votes.length
+        ? (motmVotes / votes.length) * 100
+        : 0;
+
+      return {
+        id: player.id,
+        name: player.name,
+        averageRating,
+        voteCount: motmVotes,
+        votePercentage
+      };
+    });
+
+    results.sort((a, b) =>
+      b.averageRating - a.averageRating ||
+      b.voteCount - a.voteCount
+    );
+
+    const topThree = results.slice(0, 3);
+
+    const winner = [...results].sort((a, b) =>
+      b.voteCount - a.voteCount ||
+      b.averageRating - a.averageRating
+    )[0];
+
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchResults', matchId), {
+      matchId,
+      totalVotes: votes.length,
+      topThree,
+      winner: votes.length ? winner.name : 'No votes submitted',
+      publishedAt: new Date().toISOString()
+    });
+
+   await firebase.setDoc(firebase.doc(firebase.db, 'matchVoting', matchId), {
+      status: 'closed',
+      closedAt: new Date().toISOString()
+    }, { merge: true });
+
+    showVotingMessage('Voting closed. Results have been published.');
+
+  } catch (error) {
+    console.error('Closing voting error:', error);
+    showVotingMessage('Unable to close voting and publish results.');
+  }
+});
+
+// Initialise voting after Firebase is ready.
+function initializeVotingFirebase() {
+  if (!window.estadioFirebase) return;
+
+  const firebase = window.estadioFirebase;
+
+  firebase.onAuthStateChanged(firebase.auth, user => {
+    votingUser = user;
+    votingLogin.hidden = !!user;
+    renderVotingAdmin();
+
+    if (activeVoting && user) {
+      checkExistingVote().then(alreadyVoted => {
+        if (alreadyVoted) {
+          votingForm.innerHTML =
+            '<p>You have already voted in this match.</p>';
+        } else {
+          renderVotingForm();
+        }
+      }).catch(console.error);
+    } else if (activeVoting) {
+      votingForm.innerHTML =
+        '<p>Sign in with Google to vote.</p>';
+    }
+  });
+
+  startMatchVoting();
+}
+
+window.addEventListener(
+  'estadio-firebase-ready',
+  initializeVotingFirebase
+);
+
+initializeVotingFirebase();
+// Update admin match list when fixtures change.
+if (typeof managedFixtures !== 'undefined') {
+  populateVotingMatches();
+}
+
+window.addEventListener('estadio-firebase-ready', startMatchVoting);
+
+if (window.estadioFirebase) {
+  startMatchVoting();
+}
+
+console.log('ESTADIO FC Match Voting System loaded.');
+</script>
+</body></html>
